@@ -331,6 +331,93 @@ section {
     .example { grid-template-columns: 1fr; }
 }
 
+/* digitopo computation times (written by figures/project_timings.py) */
+.timings-block {
+    margin-top: 28px;
+}
+
+.timings-block h4 {
+    margin: 0 0 0.6em;
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    margin: 0 0 16px;
+}
+
+table.timings {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.timings caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0 0 8px;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.timings th, .timings td {
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+.timings thead th {
+    color: var(--muted);
+    font-weight: 600;
+    text-align: right;
+    vertical-align: bottom;
+    border-bottom: 2px solid var(--line);
+}
+
+.timings thead th:first-child, .timings tbody th {
+    text-align: left;
+}
+
+.timings thead th span {
+    display: block;
+    font-weight: 400;
+    font-size: 0.8em;
+}
+
+.timings tbody th {
+    font-weight: 400;
+}
+
+.timings tbody th code {
+    background: none;
+    padding: 0;
+    color: var(--ink);
+}
+
+.timings td {
+    text-align: right;
+}
+
+.timings tr.group th {
+    padding-top: 12px;
+    color: #9a3412;
+    font-weight: 600;
+    border-bottom: 1px solid #ffd6b0;
+}
+
+.timings td.ratio {
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.timings td.ratio.slower {
+    color: var(--muted);
+}
+
 /* Teaching: the practical works of a course */
 .teaching-item h4 {
     margin: 1.1em 0 0.4em;

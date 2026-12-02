@@ -27,37 +27,9 @@
         <h2>Portfolio</h2>
 
         <div class="project">
-            <h3>pink26</h3>
-            <ul class="meta"><li>Since 2026</li><li>C11</li><li>Python</li><li>CeCILL 2.0</li></ul>
-            <p>A modern version of the Pink library (ESIEE) for teaching image processing and digital topology: simple points, skeletons, thinnings, distance maps and topological watersheds, in 2D and 3D. A C11 core with a NumPy interface.</p>
-            <p class="links"><a href="https://github.com/alainlebret/pink26">GitHub</a> <a href="https://alainlebret.github.io/pink26/">C API reference</a> <a href="https://github.com/alainlebret/pink26/releases">Releases</a></p>
-            <!-- pink26 examples: begin (written by figures/project_examples.py) -->
-            <div class="examples">
-                <figure class="example">
-                    <figcaption>Curvilinear skeleton, end points and junctions</figcaption>
-                    <pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">pink26</span><span class="w"> </span><span class="kn">import</span> <span class="n">skeleton</span><span class="p">,</span> <span class="n">topology</span>
-
-<span class="n">skel</span> <span class="o">=</span> <span class="n">skeleton</span><span class="o">.</span><span class="n">curvilinear_skeleton</span><span class="p">(</span><span class="n">horse</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
-<span class="n">ends</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">end_points</span><span class="p">(</span><span class="n">skel</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
-<span class="n">junctions</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">junction_points</span><span class="p">(</span><span class="n">skel</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></code></pre>
-                    <img src="figures/pink26-skeleton.png" alt="The curvilinear skeleton of a horse, in orange, with its end points in white and its junctions in red" width="800" height="656" loading="lazy" />
-                </figure>
-                <figure class="example">
-                    <figcaption>Euclidean distance map</figcaption>
-                    <pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">pink26</span><span class="w"> </span><span class="kn">import</span> <span class="n">distance</span>
-
-<span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">distance</span><span class="o">.</span><span class="n">distance_map</span><span class="p">(</span><span class="n">shapes</span><span class="p">))</span></code></pre>
-                    <img src="figures/pink26-distance.png" alt="The Euclidean distance map of a few shapes, from dark at the border to light at the centre" width="512" height="512" loading="lazy" />
-                </figure>
-            </div>
-            <!-- pink26 examples: end -->
-            <p class="note">Inputs from <code>skimage.data</code>; each image is the result of the code beside it.</p>
-        </div>
-
-        <div class="project">
             <h3>digitopo</h3>
             <ul class="meta"><li>Since 2026</li><li>Rust</li><li>Python</li><li>CeCILL 2.1</li></ul>
-            <p>A rewrite of pink26 in Rust, with the same API and identical results point by point, plus functions that pink26 does not have (labelled watersheds, branches of a skeleton, clDice). Install it with <code>pip install digitopo</code> (Python 3.11 and later, on Linux, macOS and Windows).</p>
+            <p>A rewrite in Rust of pink26 (below), with the same API and identical results point by point, plus functions that pink26 does not have (labelled watersheds, branches of a skeleton, clDice). Install it with <code>pip install digitopo</code> (Python 3.11 and later, on Linux, macOS and Windows).</p>
             <p class="links"><a href="https://github.com/alainlebret/digitopo">GitHub</a> <a href="https://alainlebret.github.io/digitopo/">Documentation</a> <a href="https://pypi.org/project/digitopo/">PyPI</a></p>
             <!-- digitopo examples: begin (written by figures/project_examples.py) -->
             <div class="examples">
@@ -87,6 +59,63 @@
                 </figure>
             </div>
             <!-- digitopo examples: end -->
+            <p class="note">Inputs from <code>skimage.data</code>; each image is the result of the code beside it.</p>
+            <!-- digitopo timings: begin (written by figures/project_timings.py) -->
+            <div class="timings-block">
+            <h4>Computation times</h4>
+            <div class="table-scroll">
+            <table class="timings">
+            <caption>MacBook Pro M3 Pro: Apple M3 Pro, macOS 27.2.1, 11 cores</caption>
+            <thead><tr><th scope="col">Function</th><th scope="col">pink26 (C)</th><th scope="col">digitopo, 1 thread</th><th scope="col">digitopo, 11 cores</th><th scope="col">Speed-up</th></tr></thead>
+            <tbody>
+            <tr class="group"><th colspan="5" scope="rowgroup">2D 1024×1024</th></tr>
+            <tr><th scope="row"><code>simple_points</code></th><td>8.53 ms</td><td>4.15 ms</td><td>1.18 ms</td><td class="ratio">×7.2</td></tr>
+            <tr><th scope="row"><code>ultimate_skeleton</code></th><td>186 ms</td><td>182 ms</td><td>173 ms</td><td class="ratio">×1.1</td></tr>
+            <tr><th scope="row"><code>curvilinear_skeleton</code></th><td>220 ms</td><td>210 ms</td><td>201 ms</td><td class="ratio">×1.1</td></tr>
+            <tr><th scope="row"><code>distance_map</code> (squared Euclidean)</th><td>16.2 ms</td><td>15.3 ms</td><td>3.16 ms</td><td class="ratio">×5.1</td></tr>
+            <tr><th scope="row"><code>watershed_lines</code></th><td>444 ms</td><td>190 ms</td><td>189 ms</td><td class="ratio">×2.4</td></tr>
+            <tr><th scope="row"><code>homotopic_thinning</code></th><td>663 ms</td><td>735 ms</td><td>734 ms</td><td class="ratio slower">×0.9</td></tr>
+            <tr class="group"><th colspan="5" scope="rowgroup">3D 128×128×128</th></tr>
+            <tr><th scope="row"><code>simple_points</code></th><td>1.10 s</td><td>44.0 ms</td><td>5.67 ms</td><td class="ratio">×194</td></tr>
+            <tr><th scope="row"><code>ultimate_skeleton</code></th><td>1.57 s</td><td>688 ms</td><td>643 ms</td><td class="ratio">×2.4</td></tr>
+            <tr><th scope="row"><code>curvilinear_skeleton</code></th><td>12.3 s</td><td>2.05 s</td><td>1.90 s</td><td class="ratio">×6.5</td></tr>
+            <tr><th scope="row"><code>distance_map</code> (squared Euclidean)</th><td>46.7 ms</td><td>59.6 ms</td><td>9.16 ms</td><td class="ratio">×5.1</td></tr>
+            <tr><th scope="row"><code>watershed_lines</code></th><td>5.03 s</td><td>2.96 s</td><td>2.93 s</td><td class="ratio">×1.7</td></tr>
+            <tr class="group"><th colspan="5" scope="rowgroup">3D 64×64×64</th></tr>
+            <tr><th scope="row"><code>homotopic_thinning</code></th><td>16.1 s</td><td>2.08 s</td><td>2.08 s</td><td class="ratio">×7.8</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p class="note">Best of 5 runs (3 above one second), pink26 0.1.1 and digitopo 0.1.0 from their releases, Python 3.13.18. Images of random blobs; the two libraries give the same result in every case. Speed-up: time of pink26 over time of digitopo on all the cores. Script: <a href="https://github.com/alainlebret/digitopo/blob/main/benches/timings.py">benches/timings.py</a>.</p>
+            </div>
+            <!-- digitopo timings: end -->
+        </div>
+
+        <div class="project">
+            <h3>pink26</h3>
+            <ul class="meta"><li>Since 2026</li><li>C11</li><li>Python</li><li>CeCILL 2.0</li></ul>
+            <p>A modern version of the Pink library (ESIEE) for teaching image processing and digital topology: simple points, skeletons, thinnings, distance maps and topological watersheds, in 2D and 3D. A C11 core with a NumPy interface.</p>
+            <p class="links"><a href="https://github.com/alainlebret/pink26">GitHub</a> <a href="https://alainlebret.github.io/pink26/">C API reference</a> <a href="https://github.com/alainlebret/pink26/releases">Releases</a></p>
+            <!-- pink26 examples: begin (written by figures/project_examples.py) -->
+            <div class="examples">
+                <figure class="example">
+                    <figcaption>Curvilinear skeleton, end points and junctions</figcaption>
+                    <pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">pink26</span><span class="w"> </span><span class="kn">import</span> <span class="n">skeleton</span><span class="p">,</span> <span class="n">topology</span>
+
+<span class="n">skel</span> <span class="o">=</span> <span class="n">skeleton</span><span class="o">.</span><span class="n">curvilinear_skeleton</span><span class="p">(</span><span class="n">horse</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">ends</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">end_points</span><span class="p">(</span><span class="n">skel</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">junctions</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">junction_points</span><span class="p">(</span><span class="n">skel</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></code></pre>
+                    <img src="figures/pink26-skeleton.png" alt="The curvilinear skeleton of a horse, in orange, with its end points in white and its junctions in red" width="800" height="656" loading="lazy" />
+                </figure>
+                <figure class="example">
+                    <figcaption>Euclidean distance map</figcaption>
+                    <pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">pink26</span><span class="w"> </span><span class="kn">import</span> <span class="n">distance</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">distance</span><span class="o">.</span><span class="n">distance_map</span><span class="p">(</span><span class="n">shapes</span><span class="p">))</span></code></pre>
+                    <img src="figures/pink26-distance.png" alt="The Euclidean distance map of a few shapes, from dark at the border to light at the centre" width="512" height="512" loading="lazy" />
+                </figure>
+            </div>
+            <!-- pink26 examples: end -->
             <p class="note">Inputs from <code>skimage.data</code>; each image is the result of the code beside it.</p>
         </div>
 

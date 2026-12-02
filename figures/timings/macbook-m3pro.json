@@ -1,0 +1,112 @@
+{
+ "machine": {
+  "label": "MacBook Pro M3 Pro",
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "cpu": "Apple M3 Pro",
+  "cores": 11,
+  "python": "3.13.18",
+  "pink26": "0.1.1",
+  "digitopo": "0.1.0",
+  "numpy": "2.5.5",
+  "date": "2026-12-02"
+ },
+ "rows": [
+  {
+   "function": "simple_points",
+   "image": "2D 1024×1024",
+   "pink26": 0.008530749997589737,
+   "digitopo_1_thread": 0.004152874986175448,
+   "digitopo": 0.00118470803136006,
+   "same": true
+  },
+  {
+   "function": "ultimate_skeleton",
+   "image": "2D 1024×1024",
+   "pink26": 0.18565145798493177,
+   "digitopo_1_thread": 0.1815677079721354,
+   "digitopo": 0.17281408299459144,
+   "same": true
+  },
+  {
+   "function": "curvilinear_skeleton",
+   "image": "2D 1024×1024",
+   "pink26": 0.21979499998269603,
+   "digitopo_1_thread": 0.20977883401792496,
+   "digitopo": 0.20123029203386977,
+   "same": true
+  },
+  {
+   "function": "distance_map (squared Euclidean)",
+   "image": "2D 1024×1024",
+   "pink26": 0.01622487499844283,
+   "digitopo_1_thread": 0.015294417040422559,
+   "digitopo": 0.003159834013786167,
+   "same": true
+  },
+  {
+   "function": "watershed_lines",
+   "image": "2D 1024×1024",
+   "pink26": 0.4441802920191549,
+   "digitopo_1_thread": 0.19043900002725422,
+   "digitopo": 0.18857212498551235,
+   "same": true
+  },
+  {
+   "function": "simple_points",
+   "image": "3D 128×128×128",
+   "pink26": 1.0977177909808233,
+   "digitopo_1_thread": 0.043967042001895607,
+   "digitopo": 0.005668250028975308,
+   "same": true
+  },
+  {
+   "function": "ultimate_skeleton",
+   "image": "3D 128×128×128",
+   "pink26": 1.5652885410236195,
+   "digitopo_1_thread": 0.6876476670149714,
+   "digitopo": 0.6430224999785423,
+   "same": true
+  },
+  {
+   "function": "curvilinear_skeleton",
+   "image": "3D 128×128×128",
+   "pink26": 12.32282145798672,
+   "digitopo_1_thread": 2.051131499989424,
+   "digitopo": 1.8958305420237593,
+   "same": true
+  },
+  {
+   "function": "distance_map (squared Euclidean)",
+   "image": "3D 128×128×128",
+   "pink26": 0.04672820802079514,
+   "digitopo_1_thread": 0.05958079197444022,
+   "digitopo": 0.009160832967609167,
+   "same": true
+  },
+  {
+   "function": "watershed_lines",
+   "image": "3D 128×128×128",
+   "pink26": 5.034144792007282,
+   "digitopo_1_thread": 2.9626538339653052,
+   "digitopo": 2.930724833975546,
+   "same": true
+  },
+  {
+   "function": "homotopic_thinning",
+   "image": "2D 1024×1024",
+   "pink26": 0.6628587499726564,
+   "digitopo_1_thread": 0.7352432499756105,
+   "digitopo": 0.7344470410025679,
+   "same": true
+  },
+  {
+   "function": "homotopic_thinning",
+   "image": "3D 64×64×64",
+   "pink26": 16.131013332982548,
+   "digitopo_1_thread": 2.0786226249765605,
+   "digitopo": 2.0752913749893196,
+   "same": true
+  }
+ ]
+}
