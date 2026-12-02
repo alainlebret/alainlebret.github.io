@@ -91,6 +91,49 @@
         </div>
 
         <div class="project">
+            <h3>claude-agents</h3>
+            <ul class="meta"><li>Since 2026</li><li>Python</li><li>Claude Code</li><li>MIT</li></ul>
+            <p>A toolkit of Claude Code skills and workflows for computer science instructors. A single <code>/teaching</code> command drives 28 specialist agents across 16 workflows, which produce exams, labs, courses and grading reports; every artifact is checked for coherence, language and completeness. Status: beta.</p>
+            <p class="links"><a href="https://github.com/alainlebret/claude-agents">GitHub</a> <a href="https://github.com/alainlebret/claude-agents/blob/main/higher-ed-teaching-agents/GETTING_STARTED.md">Getting started</a> <a href="https://github.com/alainlebret/claude-agents/blob/main/higher-ed-teaching-agents/README.fr.md">Version fran&ccedil;aise</a></p>
+            <div class="examples">
+                <figure class="example pair">
+                    <figcaption>An example in the repository: a C/POSIX machine exam (M1), from the brief to the checked files</figcaption>
+                    <pre class="code"><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"M1"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2h"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"evaluation_mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"machine exam"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"prerequisites"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"fork, exec, waitpid"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"pipe, dup2, close"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"signal handling (SIGTERM, SIGPIPE)"</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"constraints"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"No internet access"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">...</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fr"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"secondary_language"</span><span class="p">:</span><span class="w"> </span><span class="s2">"en"</span>
+<span class="p">}</span></code></pre>
+                    <pre class="code tree"><code>c-posix-exam/
+├── mission.json          <span class="c1"># the brief (left)</span>
+├── statement.md          <span class="c1"># statement (French)</span>
+├── statement.en.md       <span class="c1"># English version</span>
+├── rubric.md             <span class="c1"># rubric</span>
+├── rubric.en.md
+├── reference/
+│   ├── supervisor.c      <span class="c1"># solution</span>
+│   ├── Makefile
+│   └── BUILD.md
+├── tests/
+│   ├── run_tests.sh      <span class="c1"># tests</span>
+│   └── test-matrix.md
+├── language-report.json  <span class="c1"># checks</span>
+└── quality-report.json</code></pre>
+                </figure>
+            </div>
+        </div>
+
+        <div class="project">
             <h3>git-statistics</h3>
             <ul class="meta"><li>Since 2025</li><li>Python</li><li>MIT</li></ul>
             <p>A Python tool that analyses the Git repositories of student projects: commits, lines added and removed, and activity of each member of a group. It writes CSV files and PDF reports (summary table, histograms, balance, daily charts).</p>

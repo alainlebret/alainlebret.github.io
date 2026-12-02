@@ -301,6 +301,18 @@ section {
     background: var(--ink);
 }
 
+.example.pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.example pre.tree {
+    background: var(--ink);
+    border-left: 1px solid #374151;
+}
+
+.code .nt { color: #93c5fd; }                      /* JSON keys */
+.code .err { color: inherit; background: none; }
+
 .code .kn, .code .k { color: #c4b5fd; }           /* from, import */
 .code .nn { color: #93c5fd; }                      /* modules */
 .code .n, .code .w { color: #e5e7eb; }
