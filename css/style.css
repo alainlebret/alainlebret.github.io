@@ -319,6 +319,39 @@ section {
     .example { grid-template-columns: 1fr; }
 }
 
+/* Teaching: the practical works of a course */
+.teaching-item h4 {
+    margin: 1.1em 0 0.4em;
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.works {
+    columns: 2;
+    column-gap: 32px;
+    padding-left: 1.4em;
+}
+
+.works li {
+    break-inside: avoid;
+    margin-bottom: 0.2em;
+}
+
+.works li.todo {
+    color: var(--muted);
+}
+
+.intro {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+@media (max-width: 640px) {
+    .works { columns: 1; }
+}
+
 /* Resume */
 #resume h3 {
     margin-top: 1.4em;
