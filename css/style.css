@@ -179,7 +179,7 @@ section {
     clear: both;
 }
 
-.project > :last-child, .teaching-item > :last-child {
+.project > :last-child, .teaching-item > :last-child, .research > :last-child {
     margin-bottom: 0;
 }
 
@@ -350,6 +350,50 @@ section {
 
 @media (max-width: 640px) {
     .works { columns: 1; }
+}
+
+/* Publications */
+.pubs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pubs li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+.pubs li:first-child {
+    border-top: none;
+    padding-top: 4px;
+}
+
+.pubs .year {
+    color: #9a3412;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.pubs p {
+    margin: 0 0 0.2em;
+}
+
+.pubs .title {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.pubs .authors, .pubs .venue {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.pubs .links {
+    margin: 0.4em 0 0;
 }
 
 /* Resume */
