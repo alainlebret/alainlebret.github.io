@@ -247,6 +247,78 @@ section {
     background: #e0e7ff;
 }
 
+/* digitopo examples: the code (highlighted by Pygments) beside its result */
+.examples {
+    display: grid;
+    gap: 18px;
+    margin: 20px 0 10px;
+    clear: both;
+}
+
+.example {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--ink);
+    box-shadow: 0 1px 3px rgba(17, 24, 39, 0.15);
+}
+
+.example figcaption {
+    grid-column: 1 / -1;
+    padding: 10px 18px;
+    border-bottom: 1px solid #374151;
+    color: var(--orange);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.example pre.code {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 18px 20px;
+    background: #1f2937;
+    color: #e5e7eb;
+    font: 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    overflow-x: auto;
+}
+
+.example pre.code code {
+    padding: 0;
+    background: none;
+    font: inherit;
+    white-space: pre;
+}
+
+.example img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background: var(--ink);
+}
+
+.code .kn, .code .k { color: #c4b5fd; }           /* from, import */
+.code .nn { color: #93c5fd; }                      /* modules */
+.code .n, .code .w { color: #e5e7eb; }
+.code .o { color: #f9a8d4; }
+.code .p { color: #9ca3af; }
+.code .mi, .code .mf { color: #fdba74; }           /* numbers */
+.code .c1 { color: #9ca3af; font-style: italic; }  /* comments */
+.code .s1, .code .s2 { color: #86efac; }
+
+.note {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 720px) {
+    .example { grid-template-columns: 1fr; }
+}
+
 /* Resume */
 #resume h3 {
     margin-top: 1.4em;

@@ -33,7 +33,51 @@
             <p class="links"><a href="https://github.com/alainlebret/pink26">pink26 on GitHub</a> <a href="https://alainlebret.github.io/pink26/">C API reference</a> <a href="https://github.com/alainlebret/pink26/releases">Releases</a></p>
             <p><strong>digitopo</strong> rewrites pink26 in Rust, with identical results point by point: digital topology operators for binary and grey-level images in 2D and 3D (simple points, skeletons, thinning, topological watersheds...), with a NumPy interface. Install with <code>pip install digitopo</code> (Python 3.11 and later, Linux, macOS and Windows).</p>
             <p class="links"><a href="https://github.com/alainlebret/digitopo">digitopo on GitHub</a> <a href="https://alainlebret.github.io/digitopo/">Documentation</a> <a href="https://pypi.org/project/digitopo/">PyPI</a></p>
-            <img class="figure" src="figures/digitopo-mosaic.png" alt="Four digitopo examples, each with its code: the curvilinear skeleton of a horse with its end points and junctions, the ultimate skeleton of blobs that keeps their 38 objects and 1 hole, a Euclidean distance map, and the watershed of coins from labelled markers" width="900" height="1060" loading="lazy" />
+            <!-- digitopo examples: begin (written by figures/digitopo_examples.py) -->
+            <div class="examples">
+                <figure class="example">
+                    <figcaption>Curvilinear skeleton, end points and junctions</figcaption>
+                    <pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">digitopo</span><span class="w"> </span><span class="kn">import</span> <span class="n">skeleton</span><span class="p">,</span> <span class="n">topology</span>
+
+<span class="n">skel</span> <span class="o">=</span> <span class="n">skeleton</span><span class="o">.</span><span class="n">curvilinear_skeleton</span><span class="p">(</span><span class="n">horse</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">ends</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">end_points</span><span class="p">(</span><span class="n">skel</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">junctions</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">junction_points</span><span class="p">(</span><span class="n">skel</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></code></pre>
+                    <img src="figures/digitopo-skeleton.png" alt="The curvilinear skeleton of a horse, in orange, with its end points in white and its junctions in red" width="800" height="656" loading="lazy" />
+                </figure>
+                <figure class="example">
+                    <figcaption>The ultimate skeleton keeps the topology</figcaption>
+                    <pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">digitopo</span><span class="w"> </span><span class="kn">import</span> <span class="n">skeleton</span><span class="p">,</span> <span class="n">topology</span>
+
+<span class="n">ult</span> <span class="o">=</span> <span class="n">skeleton</span><span class="o">.</span><span class="n">ultimate_skeleton</span><span class="p">(</span><span class="n">blobs</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">before</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">topology</span><span class="p">(</span><span class="n">blobs</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="n">after</span> <span class="o">=</span> <span class="n">topology</span><span class="o">.</span><span class="n">topology</span><span class="p">(</span><span class="n">ult</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+
+<span class="c1"># before: objects=38, holes=1, euler=37</span>
+<span class="c1"># after:  objects=38, holes=1, euler=37</span></code></pre>
+                    <img src="figures/digitopo-topology.png" alt="Blobs and their ultimate skeleton: one orange point per object, and a closed curve around the only hole" width="512" height="512" loading="lazy" />
+                </figure>
+                <figure class="example">
+                    <figcaption>Euclidean distance map</figcaption>
+                    <pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">digitopo</span><span class="w"> </span><span class="kn">import</span> <span class="n">distance</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">distance</span><span class="o">.</span><span class="n">distance_map</span><span class="p">(</span><span class="n">shapes</span><span class="p">))</span></code></pre>
+                    <img src="figures/digitopo-distance.png" alt="The Euclidean distance map of a few shapes, from dark at the border to light at the centre" width="512" height="512" loading="lazy" />
+                </figure>
+                <figure class="example">
+                    <figcaption>Watershed from labelled markers</figcaption>
+                    <pre class="code"><code><span class="kn">from</span><span class="w"> </span><span class="nn">digitopo</span><span class="w"> </span><span class="kn">import</span> <span class="n">watershed</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skimage.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">sobel</span>
+
+<span class="n">markers</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">coins</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+<span class="n">markers</span><span class="p">[</span><span class="n">coins</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>    <span class="c1"># background</span>
+<span class="n">markers</span><span class="p">[</span><span class="n">coins</span> <span class="o">&gt;</span> <span class="mi">150</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>   <span class="c1"># coins</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">watershed</span><span class="o">.</span><span class="n">watershed_labels</span><span class="p">(</span>
+    <span class="n">sobel</span><span class="p">(</span><span class="n">coins</span><span class="p">),</span> <span class="n">markers</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></code></pre>
+                    <img src="figures/digitopo-watershed.png" alt="Coins with, in orange, the watershed lines between the coins and the background" width="768" height="606" loading="lazy" />
+                </figure>
+            </div>
+            <p class="note">The inputs <code>horse</code>, <code>blobs</code>, <code>shapes</code> and <code>coins</code> come from <code>skimage.data</code>; each image is the result of the code beside it.</p>
+            <!-- digitopo examples: end -->
         </div>
 
         <div class="project">
