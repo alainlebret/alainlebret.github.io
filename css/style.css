@@ -252,3 +252,9 @@ a small {
     margin-top: 10px;
 }
 
+
+.project .meta {
+    margin-top: -0.5rem;
+    color: #6b7280;
+    font-size: 0.9em;
+}
