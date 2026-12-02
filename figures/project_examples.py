@@ -1,10 +1,12 @@
-"""The digitopo examples of projects.html: runs each example, saves its
-result as figures/digitopo-<name>.png, and writes the table of the code
-(highlighted by Pygments) and the results into projects.html, between the
-two "digitopo examples" comments. The code shown is the code that is run.
+"""The pink26 and digitopo examples of projects.html: runs each example,
+saves its result as figures/<project>-<name>.png, and writes the table of
+the code (highlighted by Pygments) and the results into projects.html,
+between the two "<project> examples" comments of each project. The code
+shown is the code that is run.
 
     pip install digitopo matplotlib scikit-image pygments
-    python figures/digitopo_examples.py
+    pip install <path of a clone of pink26>     # pink26 is not on PyPI
+    python figures/project_examples.py
 """
 
 import html
@@ -23,8 +25,6 @@ from skimage import data  # noqa: E402
 
 HERE = Path(__file__).parent
 PAGE = HERE.parent / "projects.html"
-BEGIN = "<!-- digitopo examples: begin (written by figures/digitopo_examples.py) -->"
-END = "<!-- digitopo examples: end -->"
 
 GROUND = "#111827"  # colours of the digitopo logo
 OBJECT = "#9FB1CC"
@@ -64,20 +64,20 @@ def draw_skeleton(v):
     return fig
 
 
-def draw_topology(v):
-    fig, ax = new_axes(v["blobs"].shape)
-    ax.imshow(v["blobs"], cmap=ListedColormap([GROUND, OBJECT]), interpolation="nearest")
-    rows, cols = np.nonzero(v["ult"])
-    ax.scatter(cols, rows, s=14, c=SKELETON, marker="s", linewidths=0)
-    return fig
-
-
 def draw_distance(v):
     d = np.ma.masked_where(~v["shapes"], v["d"])
     cmap = plt.get_cmap("magma").copy()
     cmap.set_bad(GROUND)
     fig, ax = new_axes(d.shape)
     ax.imshow(d, cmap=cmap, interpolation="nearest")
+    return fig
+
+
+def draw_topology(v):
+    fig, ax = new_axes(v["blobs"].shape)
+    ax.imshow(v["blobs"], cmap=ListedColormap([GROUND, OBJECT]), interpolation="nearest")
+    rows, cols = np.nonzero(v["ult"])
+    ax.scatter(cols, rows, s=14, c=SKELETON, marker="s", linewidths=0)
     return fig
 
 
@@ -96,52 +96,55 @@ def topology_note(v):
             f"# after:  objects={a.objects}, holes={a.holes}, euler={a.euler}")
 
 
-# name, title, code, drawing, comment added after the code (or None), alt text
-EXAMPLES = [
-    (
-        "skeleton",
-        "Curvilinear skeleton, end points and junctions",
-        """\
-from digitopo import skeleton, topology
+# project: [(name, title, code, drawing, comment added after the code, alt text)]
+EXAMPLES = {
+    "pink26": [
+        (
+            "skeleton",
+            "Curvilinear skeleton, end points and junctions",
+            """\
+from pink26 import skeleton, topology
 
 skel = skeleton.curvilinear_skeleton(horse, 8)
 ends = topology.end_points(skel, 8)
 junctions = topology.junction_points(skel, 8)""",
-        draw_skeleton,
-        None,
-        "The curvilinear skeleton of a horse, in orange, with its end points in white "
-        "and its junctions in red",
-    ),
-    (
-        "topology",
-        "The ultimate skeleton keeps the topology",
-        """\
+            draw_skeleton,
+            None,
+            "The curvilinear skeleton of a horse, in orange, with its end points in "
+            "white and its junctions in red",
+        ),
+        (
+            "distance",
+            "Euclidean distance map",
+            """\
+from pink26 import distance
+
+d = np.sqrt(distance.distance_map(shapes))""",
+            draw_distance,
+            None,
+            "The Euclidean distance map of a few shapes, from dark at the border "
+            "to light at the centre",
+        ),
+    ],
+    "digitopo": [
+        (
+            "topology",
+            "The ultimate skeleton keeps the topology",
+            """\
 from digitopo import skeleton, topology
 
 ult = skeleton.ultimate_skeleton(blobs, 8)
 before = topology.topology(blobs, 8)
 after = topology.topology(ult, 8)""",
-        draw_topology,
-        topology_note,
-        "Blobs and their ultimate skeleton: one orange point per object, "
-        "and a closed curve around the only hole",
-    ),
-    (
-        "distance",
-        "Euclidean distance map",
-        """\
-from digitopo import distance
-
-d = np.sqrt(distance.distance_map(shapes))""",
-        draw_distance,
-        None,
-        "The Euclidean distance map of a few shapes, from dark at the border "
-        "to light at the centre",
-    ),
-    (
-        "watershed",
-        "Watershed from labelled markers",
-        """\
+            draw_topology,
+            topology_note,
+            "Blobs and their ultimate skeleton: one orange point per object, "
+            "and a closed curve around the only hole",
+        ),
+        (
+            "watershed",
+            "Watershed from labelled markers",
+            """\
 from digitopo import watershed
 from skimage.filters import sobel
 
@@ -150,22 +153,25 @@ markers[coins < 30] = 1    # background
 markers[coins > 150] = 2   # coins
 labels = watershed.watershed_labels(
     sobel(coins), markers, 8)""",
-        draw_watershed,
-        None,
-        "Coins with, in orange, the watershed lines between the coins and the background",
-    ),
-]
+            draw_watershed,
+            None,
+            "Coins with, in orange, the watershed lines between the coins and the "
+            "background",
+        ),
+    ],
+}
 
 
-def main():
+def table(project, examples):
+    """Runs the examples of a project; returns the HTML of their table."""
     formatter = HtmlFormatter(nowrap=True)
     figures = []
-    for name, title, code, draw, note, alt in EXAMPLES:
+    for name, title, code, draw, note, alt in examples:
         variables = dict(INPUTS)
         exec(code, variables)
         shown = code + ("\n\n" + note(variables) if note else "")
         fig = draw(variables)
-        image = f"figures/digitopo-{name}.png"
+        image = f"figures/{project}-{name}.png"
         fig.savefig(HERE.parent / image, dpi=100, facecolor=GROUND)
         width, height = (int(x) for x in fig.get_size_inches() * 100)
         plt.close(fig)
@@ -178,22 +184,23 @@ def main():
             f'width="{width}" height="{height}" loading="lazy" />\n'
             f"                </figure>"
         )
-
-    block = (
-        f"{BEGIN}\n"
-        f'            <div class="examples">\n'
+    return (
+        '            <div class="examples">\n'
         + "\n".join(figures)
         + "\n            </div>\n"
-        '            <p class="note">The inputs <code>horse</code>, <code>blobs</code>, '
-        "<code>shapes</code> and <code>coins</code> come from "
-        "<code>skimage.data</code>; each image is the result of the code beside it.</p>\n"
-        f"            {END}"
     )
+
+
+def main():
     page = PAGE.read_text(encoding="utf-8")
-    start = page.index(BEGIN)
-    end = page.index(END) + len(END)
-    PAGE.write_text(page[:start] + block + page[end:], encoding="utf-8")
-    print(f"{PAGE}: {len(figures)} examples")
+    for project, examples in EXAMPLES.items():
+        begin = f"<!-- {project} examples: begin (written by figures/project_examples.py) -->"
+        end = f"<!-- {project} examples: end -->"
+        start = page.index(begin) + len(begin)
+        stop = page.index(end)
+        page = page[:start] + "\n" + table(project, examples) + "            " + page[stop:]
+        print(f"{project}: {len(examples)} examples")
+    PAGE.write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":
