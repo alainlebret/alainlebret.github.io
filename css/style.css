@@ -1,260 +1,299 @@
-/* Reset some default styles */
-body, h1, h2, p, ul, li {
-    margin: 0;
-    padding: 0;
+/* Alain Lebret's homepage. One style sheet for the four pages; the colours
+   follow the digitopo logo (ink, slate blue, orange). */
+
+:root {
+    --ink: #111827;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --page: #f7f7f5;
+    --card: #ffffff;
+    --accent: #1e40af;
+    --accent-soft: #eef2ff;
+    --orange: #ff9a3d;
+    --radius: 10px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    font-family: Arial, sans-serif;
+    margin: 0;
+    background: var(--page);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .container {
     max-width: 960px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 0 24px;
 }
 
-header {
-    background-color: #333;
-    color: white;
-    padding: 10px 0;
+h1, h2, h3, h4 {
+    color: var(--ink);
+    line-height: 1.25;
+    margin: 0 0 0.6em;
 }
 
-nav ul {
-    list-style: none;
-    text-align: center;
-}
+h1 { font-size: 2rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; }
 
-nav ul li {
-    display: inline-block;
-    margin-right: 20px;
-}
-
-nav ul li a {
-    text-decoration: none;
-    color: white;
-    font-weight: bold;
-}
-
-section {
-    padding: 20px 0;
-}
-
-#intro {
-    background-color: #f4f4f4;
-    text-align: center;
-}
-
-#about {
-    background-color: #fff;
-}
-
-#footer {
-    background-color: #333;
-    color: white;
-    text-align: center;
-    padding: 10px 0;
-}
-
-/* Responsive Design */
-@media screen and (max-width: 768px) {
-    nav ul li {
-        display: block;
-        margin-bottom: 10px;
-    }
-}
-
-/* Add this section to style.css */
-#teaching {
-    background-color: #f4f4f4;
-    padding: 20px 0;
-}
-
-.teaching-item {
-    background-color: white;
-    border: 1px solid #ccc;
-    padding: 15px;
-    margin: 20px 0;
-}
-
-.teaching-item h3 {
-    margin-bottom: 10px;
-}
-
-/* Additional adjustments for responsive design */
-@media screen and (max-width: 768px) {
-    .teaching-item {
-        padding: 10px;
-    }
-}
-
-/* Add these styles to style.css */
-#portfolio, #teaching {
-    background-color: #f4f4f4;
-    padding: 20px 0;
-}
-
-.project, .research, .teaching-item {
-    background-color: white;
-    border: 1px solid #ccc;
-    padding: 15px;
-    margin: 20px 0;
-}
-
-.project h3, .research h4, .teaching-item h3 {
-    margin-bottom: 10px;
-}
-
-/* Additional adjustments for responsive design */
-@media screen and (max-width: 768px) {
-    .project, .research, .teaching-item {
-        padding: 10px;
-    }
-}
-
-/* Typography for small screens
-[fr] http://www.alsacreations.com/astuce/lire/1177 */
-@media (max-width: 640px) {
-  /* Set a maximum width of 100% for potentially problematic elements */
-  img,
-  table,
-  td,
-  blockquote,
-  code,
-  pre,
-  textarea,
-  input,
-  iframe,
-  object,
-  embed,
-  video {
-    max-width: 100% !important;
-  }
-  /* long words */
-  textarea,
-  table,
-  td,
-  th,
-  code,
-  samp {
-    word-wrap: break-word;
-  }
-}
-/* Print styles from HTML5 Boilerplate
-Inlined to avoid required HTTP connection: h5bp.com/r */
-@media print {
-  pre,
-  blockquote {
-    page-break-inside: avoid;
-  }
-  thead {
-    display: table-header-group;
-  }
-  tr,
-  img {
-    page-break-inside: avoid;
-  }
-  @page  {
-    margin: 2cm .5cm;
-  }
-  p,
-  h2,
-  h3 {
-    orphans: 3;
-    widows: 3;
-  }
-  h2,
-  h3 {
-    page-break-after: avoid;
-  }
-}
-
-/* style effects */
-img.round {
-  border-radius: 5px;
-}
-img.circle {
-  border-radius: 50%;
-}
-img.border {
-  padding: 4px;
-  background-color: #fff;
-  border: 1px solid #bbb;
-}
-img.shadow {
-  box-shadow: -1px 2px 5px 1px rgba(0, 0, 0, 0.7), -1px 2px 20px rgba(255, 255, 255, 0.6) inset;
+p, ul, ol {
+    margin: 0 0 0.9em;
 }
 
 a {
-  background: transparent;
-  -webkit-text-decoration-skip: objects;
-  color: inherit;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
-a:visited {
-  color: inherit;
-}
-a:focus {
-  /* http://www.outlinenone.com
-  /* outline: thin dotted;
-  /* Remember to define focus styles! */
 
-}
 a:hover {
-  outline: 0;
-  cursor: pointer;
-}
-a:active {
-  outline: 0;
-}
-a:after,
-a:before,
-a small {
-  font-size: 90%;
-  opacity: .9;
+    text-decoration-thickness: 2px;
 }
 
-/* Add these styles to style.css */
-.contact-form label {
+a:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--accent-soft);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Header: the name on the left, the pages on the right. */
+header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+}
+
+header .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.brand {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.brand::before {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.5em;
+    border-radius: 50%;
+    background: var(--orange);
+    vertical-align: 0.05em;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
     display: block;
-    margin-bottom: 5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
 }
 
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+nav a:hover {
+    background: var(--page);
 }
 
-.contact-form textarea {
-    resize: vertical;
+nav a[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 
-.submit-button {
-    background-color: #007bff;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+/* Main sections */
+section {
+    padding: 40px 0;
 }
 
-.submit-button:hover {
-    background-color: #0056b3;
+#intro {
+    padding-bottom: 0;
 }
 
-.success-message {
-    color: green;
-    font-weight: bold;
-    margin-top: 10px;
+#about .container {
+    overflow: hidden;
 }
 
+.text-justify {
+    text-align: justify;
+    hyphens: auto;
+}
 
-.project .meta {
-    margin-top: -0.5rem;
-    color: #6b7280;
-    font-size: 0.9em;
+.left {
+    float: left;
+    margin: 0 20px 10px 0;
+}
+
+/* Cards: projects, teaching items, resume */
+.project, .teaching-item, .research {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 0 0 24px;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+
+.project::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.project > :last-child, .teaching-item > :last-child {
+    margin-bottom: 0;
+}
+
+.project h3, .teaching-item h3 {
+    margin-bottom: 0.4em;
+}
+
+.project img.figure {
+    display: block;
+    clear: both;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    margin: 8px 0 16px;
+}
+
+.project img.logo {
+    float: right;
+    margin: 0 0 12px 20px;
+}
+
+/* "Since 2026", languages, licence: small tags under a title */
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.82rem;
+}
+
+.meta li {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--page);
+    border: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.meta li:first-child {
+    background: #fff4ea;
+    border-color: #ffd6b0;
+    color: #9a3412;
+}
+
+/* Links of a project, as small buttons */
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 1em;
+}
+
+.links a {
+    padding: 4px 12px;
+    border: 1px solid #c7d2fe;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.links a:hover {
+    background: #e0e7ff;
+}
+
+/* Resume */
+#resume h3 {
+    margin-top: 1.4em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--line);
+}
+
+#resume p {
+    margin-bottom: 0.4em;
+}
+
+/* Footer */
+#footer {
+    padding: 24px 0 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+#footer p {
+    margin: 0;
+}
+
+/* Image styles used by the pages */
+img.round { border-radius: 5px; }
+img.circle { border-radius: 50%; }
+img.border {
+    padding: 4px;
+    background-color: #fff;
+    border: 1px solid #bbb;
+}
+
+/* Small screens */
+@media (max-width: 640px) {
+    body { font-size: 16px; }
+    section { padding: 28px 0; }
+    .project, .teaching-item, .research { padding: 18px; }
+    .project img.logo { width: 72px; }
+    .text-justify { text-align: left; }
+    code, pre, table, td { word-wrap: break-word; }
+}
+
+/* Print */
+@media print {
+    header, #footer { display: none; }
+    body { background: #fff; }
+    .project, .teaching-item { box-shadow: none; break-inside: avoid; }
+    h2, h3 { break-after: avoid; }
 }

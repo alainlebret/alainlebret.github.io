@@ -8,14 +8,17 @@
 </head>
 <body>
     <header>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="resume.html">Resume</a></li>
-                <li><a href="teaching.html">Teaching</a></li>
-                <li><a href="projects.html">Projects</a></li>
-            </ul>
-        </nav>
+        <div class="container">
+            <a class="brand" href="index.html">Alain Lebret</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
    
 <section id="portfolio">
@@ -23,38 +26,30 @@
         <h2>Portfolio</h2>
 
         <div class="project">
-            <h3>Digital topology: "pink26" and "digitopo"</h3>
-            <p class="meta">Since 2026 &middot; C11, Rust, Python &middot; CeCILL</p>
-            <img src="figures/digitopo-logo.png" alt="digitopo logo: a ring of pixels and, in orange, its skeleton" width="110" style="float: right; margin: 0 0 1rem 1rem;" />
-            <p><strong>pink26</strong> is a modern C11 and Python version of the Pink library (ESIEE), for teaching image processing and digital topology: a C11 core with a NumPy interface.<br />
-            [<a href="https://github.com/alainlebret/pink26">View project</a>] [<a href="https://alainlebret.github.io/pink26/">C API reference</a>] [<a href="https://github.com/alainlebret/pink26/releases">Releases</a>]</p>
-            <p><strong>digitopo</strong> rewrites pink26 in Rust, with identical results point by point: digital topology operators for binary and grey-level images in 2D and 3D (simple points, skeletons, thinning, topological watersheds...), with a NumPy interface. Install with <code>pip install digitopo</code> (Python 3.11 and later, Linux, macOS and Windows).<br />
-            [<a href="https://github.com/alainlebret/digitopo">View project</a>] [<a href="https://alainlebret.github.io/digitopo/">Documentation</a>] [<a href="https://pypi.org/project/digitopo/">PyPI</a>]</p>
-            <img src="figures/digitopo-mosaic.png" alt="Four digitopo examples, each with its code: the curvilinear skeleton of a horse with its end points and junctions, the ultimate skeleton of blobs that keeps their 38 objects and 1 hole, a Euclidean distance map, and the watershed of coins from labelled markers" width="900" style="clear: both; display: block;" />
+            <h3>Digital topology: pink26 and digitopo</h3>
+            <ul class="meta"><li>Since 2026</li><li>C11</li><li>Rust</li><li>Python</li><li>CeCILL</li></ul>
+            <img class="logo" src="figures/digitopo-logo.png" alt="digitopo logo: a ring of pixels and, in orange, its skeleton" width="110" height="110" />
+            <p><strong>pink26</strong> is a modern C11 and Python version of the Pink library (ESIEE), for teaching image processing and digital topology: a C11 core with a NumPy interface.</p>
+            <p class="links"><a href="https://github.com/alainlebret/pink26">pink26 on GitHub</a> <a href="https://alainlebret.github.io/pink26/">C API reference</a> <a href="https://github.com/alainlebret/pink26/releases">Releases</a></p>
+            <p><strong>digitopo</strong> rewrites pink26 in Rust, with identical results point by point: digital topology operators for binary and grey-level images in 2D and 3D (simple points, skeletons, thinning, topological watersheds...), with a NumPy interface. Install with <code>pip install digitopo</code> (Python 3.11 and later, Linux, macOS and Windows).</p>
+            <p class="links"><a href="https://github.com/alainlebret/digitopo">digitopo on GitHub</a> <a href="https://alainlebret.github.io/digitopo/">Documentation</a> <a href="https://pypi.org/project/digitopo/">PyPI</a></p>
+            <img class="figure" src="figures/digitopo-mosaic.png" alt="Four digitopo examples, each with its code: the curvilinear skeleton of a horse with its end points and junctions, the ultimate skeleton of blobs that keeps their 38 objects and 1 hole, a Euclidean distance map, and the watershed of coins from labelled markers" width="900" height="1060" loading="lazy" />
         </div>
 
         <div class="project">
-            <h3>"Git Project Statistics"</h3>
-            <p class="meta">Since 2025 &middot; Python</p>
-            <p>A Python tool to provide statistical analysis of Git subdirectories.<br /></p>
-            <img src="figures/daily_chart_example.png" alt="Example of daily charts" width="600" /><br />
-            [<a href="https://github.com/alainlebret/git-statistics">View project</a>]
+            <h3>Git Project Statistics</h3>
+            <ul class="meta"><li>Since 2025</li><li>Python</li></ul>
+            <p>A Python tool to provide statistical analysis of Git subdirectories.</p>
+            <img class="figure" src="figures/daily_chart_example.png" alt="Example of daily charts" width="600" loading="lazy" />
+            <p class="links"><a href="https://github.com/alainlebret/git-statistics">View on GitHub</a></p>
         </div>
 
         <div class="project">
-            <h3>"lv223"</h3>
-            <p class="meta">Since 2020 &middot; Java, Python</p>
-            <p>A pedagogical multi-agent planet colonization framework used in my course "Artificial Intelligence 205-2"<br /></p>
-            <img src="figures/move-scenario-example.png" alt="Example of move scenario" width="600" /><br />
-            [<a href="https://github.com/alainlebret/lv223">View project</a>]
-        </div>
-
-        <div class="project">
-            <h3>"os": POSIX system programming</h3>
-            <p class="meta">Since 2016 &middot; C, Rust &middot; English and French</p>
-            <p>The examples of my course "Unix System Programming": processes, signals, files, memory, synchronization, pipes, message queues, shared memory, sockets and threads, in C and in Rust. Every example is built and run by the CI on Linux and macOS.<br /></p>
-            <img src="figures/os-preview.png" alt="POSIX system programming: processes A to D exchange through a file, a pipe, shared memory, a semaphore, a message queue, a socket and a signal, across the user and kernel boundary" width="900" /><br />
-            [<a href="https://github.com/alainlebret/os">View project</a>] [<a href="https://alainlebret.github.io/os/">Website</a>] [<a href="https://alainlebret.github.io/os/fr/">Site en fran&ccedil;ais</a>]
+            <h3>lv223</h3>
+            <ul class="meta"><li>Since 2020</li><li>Java</li><li>Python</li></ul>
+            <p>A pedagogical multi-agent planet colonization framework used in my course "Artificial Intelligence 205-2".</p>
+            <img class="figure" src="figures/move-scenario-example.png" alt="Example of move scenario" width="600" loading="lazy" />
+            <p class="links"><a href="https://github.com/alainlebret/lv223">View on GitHub</a></p>
         </div>
 
 <!--
