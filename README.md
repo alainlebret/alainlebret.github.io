@@ -1,3 +1,17 @@
 # alainlebret.github.io
 
-Using https://picocss.com/ as template.
+Source of https://alainlebret.github.io: plain HTML pages and one style
+sheet (`css/style.css`), served by GitHub Pages from the `master` branch.
+
+- `courses/`: the handouts and practical works linked from `teaching.html`.
+- `figures/`: images of the pages, and two scripts that write parts of
+  `projects.html` between HTML comments:
+  - `project_examples.py` runs the pink26 and digitopo examples and writes
+    their code beside their results;
+  - `project_timings.py` turns the JSON files of `figures/timings/` (written
+    by `benches/timings.py` of digitopo, one per machine) into the timing
+    tables.
+- `404.html`: the page GitHub Pages serves for a missing address. Its links
+  are absolute (`/css/style.css`), because it is served at any path.
+- `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: the orange dot of
+  the header.

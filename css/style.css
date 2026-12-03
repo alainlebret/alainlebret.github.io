@@ -11,7 +11,34 @@
     --accent: #1e40af;
     --accent-soft: #eef2ff;
     --orange: #ff9a3d;
+    --orange-soft: #fff4ea;
+    --orange-line: #ffd6b0;
+    --orange-ink: #9a3412;
+    --accent-line: #c7d2fe;
+    --accent-hover: #e0e7ff;
+    --code-bg: #111827;     /* the code examples stay dark in both modes */
+    --shadow: rgba(17, 24, 39, 0.04);
     --radius: 10px;
+}
+
+/* Dark mode, when the system asks for it (screen only: printing stays light). */
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --ink: #f3f4f6;
+        --text: #d1d5db;
+        --muted: #9ca3af;
+        --line: #2b3442;
+        --page: #0d1117;
+        --card: #151b24;
+        --accent: #93b4ff;
+        --accent-soft: #1a2340;
+        --accent-line: #2c3a66;
+        --accent-hover: #243060;
+        --orange-soft: #2b1d10;
+        --orange-line: #5c3716;
+        --orange-ink: #fdba74;
+        --shadow: rgba(0, 0, 0, 0.3);
+    }
 }
 
 *, *::before, *::after {
@@ -170,7 +197,7 @@ section {
     border-radius: var(--radius);
     padding: 24px 28px;
     margin: 0 0 24px;
-    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+    box-shadow: 0 1px 2px var(--shadow);
 }
 
 .project::after {
@@ -220,9 +247,9 @@ section {
 }
 
 .meta li:first-child {
-    background: #fff4ea;
-    border-color: #ffd6b0;
-    color: #9a3412;
+    background: var(--orange-soft);
+    border-color: var(--orange-line);
+    color: var(--orange-ink);
 }
 
 /* Links of a project, as small buttons */
@@ -235,7 +262,7 @@ section {
 
 .links a {
     padding: 4px 12px;
-    border: 1px solid #c7d2fe;
+    border: 1px solid var(--accent-line);
     border-radius: 6px;
     background: var(--accent-soft);
     font-size: 0.9rem;
@@ -244,7 +271,7 @@ section {
 }
 
 .links a:hover {
-    background: #e0e7ff;
+    background: var(--accent-hover);
 }
 
 /* digitopo examples: the code (highlighted by Pygments) beside its result */
@@ -261,7 +288,7 @@ section {
     margin: 0;
     border-radius: var(--radius);
     overflow: hidden;
-    background: var(--ink);
+    background: var(--code-bg);
     box-shadow: 0 1px 3px rgba(17, 24, 39, 0.15);
 }
 
@@ -298,7 +325,7 @@ section {
     height: 100%;
     aspect-ratio: 3 / 2;
     object-fit: contain;
-    background: var(--ink);
+    background: var(--code-bg);
 }
 
 .example.pair {
@@ -306,7 +333,7 @@ section {
 }
 
 .example pre.tree {
-    background: var(--ink);
+    background: var(--code-bg);
     border-left: 1px solid #374151;
 }
 
@@ -412,9 +439,9 @@ table.timings {
 
 .timings tr.group th {
     padding-top: 12px;
-    color: #9a3412;
+    color: var(--orange-ink);
     font-weight: 600;
-    border-bottom: 1px solid #ffd6b0;
+    border-bottom: 1px solid var(--orange-line);
 }
 
 .timings thead th.machine {
@@ -497,7 +524,7 @@ table.timings {
 }
 
 .pubs .year {
-    color: #9a3412;
+    color: var(--orange-ink);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
