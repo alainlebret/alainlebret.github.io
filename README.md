@@ -15,3 +15,5 @@ sheet (`css/style.css`), served by GitHub Pages from the `master` branch.
   are absolute (`/css/style.css`), because it is served at any path.
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: the orange dot of
   the header.
+- `.github/workflows/links.yml`: checks every link of the pages once a month
+  (and on demand: `gh workflow run Links`).
