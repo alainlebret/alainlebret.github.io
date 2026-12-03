@@ -382,6 +382,14 @@ table.timings {
     text-align: left;
 }
 
+.timings thead tr + tr th {
+    text-align: right;
+}
+
+.timings tbody td.ratio {
+    border-left: 1px solid var(--line);
+}
+
 .timings thead th span {
     display: block;
     font-weight: 400;
@@ -407,6 +415,23 @@ table.timings {
     color: #9a3412;
     font-weight: 600;
     border-bottom: 1px solid #ffd6b0;
+}
+
+.timings thead th.machine {
+    text-align: center;
+    color: var(--ink);
+    border-left: 1px solid var(--line);
+    white-space: normal;
+    min-width: 9rem;
+}
+
+.timings .first {
+    border-left: 1px solid var(--line);
+}
+
+.timings td.fast {
+    color: var(--ink);
+    font-weight: 600;
 }
 
 .timings td.ratio {

@@ -1,6 +1,6 @@
 {
  "machine": {
-  "label": "MacBook Pro M3 Pro",
+  "label": "MacBook Pro (2023)",
   "os": "macOS 27.2.1",
   "arch": "arm64",
   "cpu": "Apple M3 Pro",

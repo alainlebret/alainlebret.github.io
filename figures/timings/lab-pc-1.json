@@ -1,0 +1,112 @@
+{
+ "machine": {
+  "label": "Lab PC 1 (2017)",
+  "os": "Ubuntu 22.04.5 LTS",
+  "arch": "x86_64",
+  "cpu": "Intel(R) Core(TM) i5-7500 CPU @ 3.40GHz",
+  "cores": 4,
+  "python": "3.13.18",
+  "pink26": "0.1.1",
+  "digitopo": "0.1.0",
+  "numpy": "2.5.5",
+  "date": "2026-12-03"
+ },
+ "rows": [
+  {
+   "function": "simple_points",
+   "image": "2D 1024×1024",
+   "pink26": 0.01543405100005657,
+   "digitopo_1_thread": 0.008721248000028936,
+   "digitopo": 0.0028770990001021346,
+   "same": true
+  },
+  {
+   "function": "ultimate_skeleton",
+   "image": "2D 1024×1024",
+   "pink26": 0.21995738800001163,
+   "digitopo_1_thread": 0.1672944260001259,
+   "digitopo": 0.148519925999949,
+   "same": true
+  },
+  {
+   "function": "curvilinear_skeleton",
+   "image": "2D 1024×1024",
+   "pink26": 0.3286499899999171,
+   "digitopo_1_thread": 0.20719983699996192,
+   "digitopo": 0.19351689500001612,
+   "same": true
+  },
+  {
+   "function": "distance_map (squared Euclidean)",
+   "image": "2D 1024×1024",
+   "pink26": 0.02394181900001513,
+   "digitopo_1_thread": 0.02050854599997365,
+   "digitopo": 0.00758101799999622,
+   "same": true
+  },
+  {
+   "function": "watershed_lines",
+   "image": "2D 1024×1024",
+   "pink26": 0.9315817240000115,
+   "digitopo_1_thread": 0.3216289399999823,
+   "digitopo": 0.3717151470000317,
+   "same": true
+  },
+  {
+   "function": "simple_points",
+   "image": "3D 128×128×128",
+   "pink26": 1.5878540910000538,
+   "digitopo_1_thread": 0.0633422650000739,
+   "digitopo": 0.018008557000030123,
+   "same": true
+  },
+  {
+   "function": "ultimate_skeleton",
+   "image": "3D 128×128×128",
+   "pink26": 2.2170067509999853,
+   "digitopo_1_thread": 0.6758503280000241,
+   "digitopo": 0.6127189679999674,
+   "same": true
+  },
+  {
+   "function": "curvilinear_skeleton",
+   "image": "3D 128×128×128",
+   "pink26": 14.446493319999945,
+   "digitopo_1_thread": 1.9647693780000282,
+   "digitopo": 1.7894276849999642,
+   "same": true
+  },
+  {
+   "function": "distance_map (squared Euclidean)",
+   "image": "3D 128×128×128",
+   "pink26": 0.06894051699998727,
+   "digitopo_1_thread": 0.0726853559999654,
+   "digitopo": 0.022438445999910073,
+   "same": true
+  },
+  {
+   "function": "watershed_lines",
+   "image": "3D 128×128×128",
+   "pink26": 11.57389556999999,
+   "digitopo_1_thread": 4.402606652000031,
+   "digitopo": 4.332216652999932,
+   "same": true
+  },
+  {
+   "function": "homotopic_thinning",
+   "image": "2D 1024×1024",
+   "pink26": 2.442315041000029,
+   "digitopo_1_thread": 1.1566749350001828,
+   "digitopo": 1.1679876379999996,
+   "same": true
+  },
+  {
+   "function": "homotopic_thinning",
+   "image": "3D 64×64×64",
+   "pink26": 25.326314562999983,
+   "digitopo_1_thread": 2.6535600390000127,
+   "digitopo": 2.6758341969998582,
+   "same": true
+  }
+ ]
+}
