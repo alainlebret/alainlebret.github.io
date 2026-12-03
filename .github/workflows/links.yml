@@ -19,7 +19,8 @@ jobs:
       # Publishers (doi.org, ScienceDirect, SPIE) answer robots with 403 or
       # 429: these codes are accepted; a page that is gone gives 404.
       # LinkedIn refuses robots altogether (status 999): not checked.
-      # SPIE answers slowly: 60 s per request, 3 retries 10 s apart.
+      # Slow sites: 60 s per request, 3 retries 10 s apart. SPIE (DOI prefix
+      # 10.1117) never answers the GitHub runners: not checked.
       - uses: lycheeverse/lychee-action@v2
         with:
           args: >-
@@ -31,5 +32,6 @@ jobs:
             --user-agent "Mozilla/5.0 (X11; Linux x86_64) links-check"
             --accept "200..=299,403,429"
             --exclude "linkedin\.com"
+            --exclude "doi\.org/10\.1117/"
             "./*.html"
           fail: true
