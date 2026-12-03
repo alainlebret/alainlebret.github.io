@@ -17,3 +17,5 @@ sheet (`css/style.css`), served by GitHub Pages from the `master` branch.
   the header.
 - `.github/workflows/links.yml`: checks every link of the pages once a month
   (and on demand: `gh workflow run Links`).
+- `robots.txt`, `sitemap.xml`: the pages for search engines; the home page also
+  describes its author in JSON-LD (schema.org `Person`).

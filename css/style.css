@@ -597,3 +597,10 @@ img.border {
     .project, .teaching-item { box-shadow: none; break-inside: avoid; }
     h2, h3 { break-after: avoid; }
 }
+
+/* Home: the line under the name */
+.lead {
+    margin: -0.3em 0 0;
+    color: var(--muted);
+    font-size: 1.15rem;
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alainlebret.github.io/sitemap.xml
