@@ -288,7 +288,7 @@ def publications(lang):
             if section['title'] in ('Thesis', 'Technical report'):
                 status = tr(lang, 'Déposée sur HAL', 'Deposited in HAL')
                 if section['title'] == 'Thesis':
-                    venue = tr(lang, 'Doctorat en signal, image, automatique, Université Paris-Est, soutenu le 5 décembre 2013', 'PhD in “signal, image, automatique”, Université Paris-Est, defended on 5 December 2013')
+                    venue = tr(lang, 'Doctorat en traitement du signal et des images, Université Paris-Est, soutenu le 5 décembre 2013', 'PhD in signal and image processing, Université Paris-Est, defended on 5 December 2013')
                     authors = authors.replace('supervisor:', tr(lang, 'direction :', 'supervisor:'))
             elif section['title'] == 'Software':
                 status = tr(lang, 'Archivé sur Zenodo', 'Archived in Zenodo')
@@ -305,11 +305,11 @@ def about(lang):
         'I hold a PhD and am a lecturer in computer science. I develop resources for understanding mechanisms, programming and experimentation.'))
     content += f'''<div class="container about-layout"><aside class="about-portrait"><img src="/figures/al2.jpg" width="350" height="350" alt="{tr(lang, 'Portrait d’Alain Lebret', 'Portrait of Alain Lebret')}"><p>Alain Lebret<br>{tr(lang, 'Enseignant en informatique', 'PhD, Lecturer in Computer Science')}<br>ENSICAEN · Caen</p></aside><article class="prose">
       <h2>{tr(lang, 'Enseignement', 'Teaching')}</h2><p>{tr(lang, 'J’enseigne l’informatique depuis 1994, notamment le génie logiciel, les langages de programmation et la programmation système Unix. J’exerce à l’ENSICAEN depuis 2016.', 'I have taught computer science since 1994, including software engineering, programming languages and Unix system programming. I have worked at ENSICAEN since 2016.')}</p>
-      <h2>{tr(lang, 'Formation et recherche', 'Education and research')}</h2><p>{tr(lang, 'J’ai obtenu un doctorat en « signal, image, automatique » à l’Université Paris-Est en 2013. Ce domaine était anciennement désigné « traitement du signal et des images ». Mon parcours se situe à l’articulation des sections CNU 61 et 27.', 'I obtained a PhD in “signal, image, automatique” at Université Paris-Est in 2013, a field encompassing signal and image processing and automatic control. My background spans the areas of French CNU sections 61 and 27.')}</p>
+      <h2>{tr(lang, 'Formation et recherche', 'Education and research')}</h2><p>{tr(lang, 'J’ai obtenu un doctorat en traitement du signal et des images à l’Université Paris-Est en 2013.', 'I obtained a PhD in signal and image processing at Université Paris-Est in 2013.')}</p>
       <p>{tr(lang, 'Ma thèse porte sur l’étude des volumes du liquide cérébrospinal. Mes intérêts comprennent l’analyse d’images, notamment médicales, la topologie discrète et la modélisation de systèmes complexes.', 'My thesis concerns the study of cerebrospinal fluid volumes. My interests include image analysis, particularly medical imaging, digital topology and the modelling of complex systems.')}</p>
       <p>{arrow_link(route('publications', lang), label('publications', lang))}</p>
       <details class="background-details"><summary>{tr(lang, 'Repères de parcours', 'Background details')}</summary><h3>{tr(lang, 'Formation', 'Education')}</h3><ul>
-      <li>{tr(lang, '2013 — Doctorat en signal, image, automatique, Université Paris-Est.', '2013 — PhD in “signal, image, automatique”, Université Paris-Est.')}</li>
+      <li>{tr(lang, '2013 — Doctorat en traitement du signal et des images, Université Paris-Est.', '2013 — PhD in signal and image processing, Université Paris-Est.')}</li>
       <li>{tr(lang, '2010 — Master en ingénierie biomédicale, Université Paris-Est.', '2010 — MSc in biomedical engineering, Université Paris-Est.')}</li>
       <li>{tr(lang, '2002 — Master en informatique, Université Paris-Est.', '2002 — MSc in computer science, Université Paris-Est.')}</li>
       <li>{tr(lang, '1994 — CAPET en génie informatique.', '1994 — Certificate of aptitude for technical teaching (CAPET), computer engineering.')}</li>

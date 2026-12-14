@@ -6,8 +6,8 @@ Nouvelle version statique pour `https://alainlebret.com`, sur la branche
 Le français est à la racine ; l’anglais est sous `/en/`.
 
 Le site présente Alain Lebret comme **Enseignant en informatique** en français et
-**PhD, Lecturer in Computer Science** en anglais. La biographie précise l’intitulé
-du doctorat : « signal, image, automatique ».
+**PhD, Lecturer in Computer Science** en anglais. La biographie présente simplement le domaine
+du doctorat : traitement du signal et des images.
 
 ## Construire et prévisualiser
 
