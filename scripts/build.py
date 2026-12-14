@@ -366,7 +366,8 @@ def write_page(path, lang, title, description, content, key=None, pair=None, ind
         footer_note=tr(lang, 'Enseignement, code et expérimentation.', 'Teaching, code and experiments.'))
     target = ROOT / (path.lstrip('/') + 'index.html' if path.endswith('/') else path.lstrip('/'))
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(TEMPLATE.substitute(substitutions))
+    rendered = TEMPLATE.substitute(substitutions)
+    target.write_text('\n'.join(line if line.strip() else '' for line in rendered.splitlines()) + '\n')
     if index:
         GENERATED.append(path)
 
