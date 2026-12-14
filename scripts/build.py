@@ -83,6 +83,12 @@ def links(items, lang):
         f'<li>{link(item["url"], item[lang])}</li>' for item in items) + '</ul>'
 
 
+def edition_label(book, lang):
+    names = {'fr': ('Français', 'French'), 'en': ('Anglais', 'English')}
+    edition_language = tr(lang, *names[book[lang]['language']])
+    return tr(lang, 'Manuel pratique', 'Practical manual') + ' · ' + edition_language
+
+
 def book_cards(lang, level=3):
     cards = []
     for i, book in enumerate(DATA["books"], 1):
@@ -90,9 +96,9 @@ def book_cards(lang, level=3):
         cards.append(f'''<article class="book-card">
           <div class="card-top"><span class="resource-number" aria-hidden="true">0{i}</span>{badge(book['status'], lang)}</div>
           <p class="eyebrow">{escape(text['topic'])}</p>
-          <h{level}>{link(text['path'], book['title'])}</h{level}>
+          <h{level}>{link(text['path'], text['title'])}</h{level}>
           <p>{escape(text['description'])}</p>
-          <div class="card-bottom"><span>{tr(lang, 'Manuel pratique · Français', 'Practical manual · French')}</span>
+          <div class="card-bottom"><span>{edition_label(book, lang)}</span>
           {arrow_link(text['path'], tr(lang, 'Présentation', 'About the manual'))}</div>
         </article>''')
     return '<div class="book-grid">' + ''.join(cards) + '</div>'
@@ -175,7 +181,7 @@ def books(lang):
 def book_page(book, lang):
     text = book[lang]
     content = f'<div class="container breadcrumb">{link(route("books", lang), "← " + label("books", lang))}</div>'
-    content += heading(lang, tr(lang, 'Manuel pratique · Français', 'Practical manual · French'), book['title'], escape(text['subtitle']))
+    content += heading(lang, edition_label(book, lang), text['title'], escape(text['subtitle']))
     content += f'<div class="container book-status">{badge(book["status"], lang)}</div>'
     objectives = ''.join(f'<li>{escape(item)}</li>' for item in text['objectives'])
     content += f'''<div class="container detail-layout"><article class="prose">
@@ -185,7 +191,6 @@ def book_page(book, lang):
       <p>{tr(lang, 'Il s’agit d’un manuel pédagogique, présenté séparément des publications scientifiques de recherche.', 'This is an educational manual, listed separately from scientific research publications.')}</p>
       <h2>{tr(lang, 'Version et réutilisation', 'Version and reuse')}</h2>
       <p>{tr(lang, 'Aucune version publique n’est disponible à ce jour. La version, les conditions de réutilisation et les liens vers le code seront précisés lors de la mise en ligne. Aucun ISBN ni aucune date de parution ne sont annoncés.', 'No public version is currently available. Version information, reuse conditions and links to code will be specified when the content becomes available. No ISBN or publication date has been announced.')}</p>
-      {f'<p class="note">The manual is being prepared in French. The English rendering of its title in the URL is a working translation; it does not indicate an English edition.</p>' if lang == 'en' else ''}
       </article><aside class="availability" aria-labelledby="availability-title"><p class="eyebrow">{tr(lang, 'Accès au manuel', 'Access to the manual')}</p><h2 id="availability-title">{tr(lang, 'Formats et diffusion', 'Formats and distribution')}</h2>
       <dl>
         <div><dt>HTML</dt><dd><strong>{tr(lang, 'Non disponible à ce jour', 'Not currently available')}</strong><span>{tr(lang, 'Lecture gratuite envisagée sur ce site.', 'Free reading planned on this website.')}</span></dd></div>
@@ -391,7 +396,7 @@ def main():
     for book in DATA['books']:
         pair = {lang: book[lang]['path'] for lang in ('fr', 'en')}
         for lang in ('fr', 'en'):
-            title = book['title'] + tr(lang, ' — Manuel pratique', ' — Practical manual') + ' — Alain Lebret'
+            title = book[lang]['title'] + tr(lang, ' — Manuel pratique', ' — Practical manual') + ' — Alain Lebret'
             write_page(pair[lang], lang, title, book[lang]['description'], book_page(book, lang), 'books', pair)
     examples = heading('en', 'Code and experiments', 'Examples and measurements', 'Code examples, figures and computation-time tables for the projects below. Results are reported for the stated versions, machines and protocols.')
     examples += '<div class="container"><p class="note">This detailed page is available in English. ' + link('/projets/', 'Résumé des projets en français') + '.</p></div>'

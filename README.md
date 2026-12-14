@@ -57,6 +57,10 @@ Après modification, exécuter `make`. Les HTML générés, `sitemap.xml` et
 `robots.txt` doivent être conservés dans le dépôt. Le navigateur n’exécute aucun
 JavaScript applicatif ; les scripts JSON-LD sont uniquement des métadonnées.
 
+Les titres anglais sont **From Pixels to Measurements** et **From Process to
+System**, repris des sources des ouvrages. Chaque langue possède son titre et
+sa mention de langue ; les pages anglaises décrivent les versions anglaises.
+
 Les deux manuels sont **en préparation, sans dépôt HAL**, selon la confirmation
 d’Alain du 13 décembre 2026. La lecture HTML gratuite, le dépôt de PDF stables
 dans HAL sous réserve d’acceptation et l’autoédition papier via Amazon KDP sont
