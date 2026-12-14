@@ -1,0 +1,27 @@
+[
+  {"id": "digitopo", "tags": "Rust · Python · CeCILL 2.1", "status": "online",
+    "fr": {"description": "Bibliothèque de topologie discrète en Rust avec une interface Python : squelettes, amincissements, distances et lignes de partage des eaux, en 2D et 3D."},
+    "en": {"description": "A digital topology library in Rust with a Python interface: skeletons, thinnings, distance maps and watersheds, in 2D and 3D."},
+    "links": [{"url": "https://github.com/alainlebret/digitopo", "fr": "Code source", "en": "Source code"}, {"url": "https://alainlebret.github.io/digitopo/", "fr": "Documentation", "en": "Documentation"}, {"url": "https://pypi.org/project/digitopo/", "fr": "Paquet Python", "en": "Python package"}]
+  },
+  {"id": "pink26", "tags": "C11 · Python · CeCILL 2.0", "status": "online",
+    "fr": {"description": "Une adaptation de la bibliothèque Pink (ESIEE) pour l’enseignement du traitement d’images et de la topologie discrète, avec un noyau C11 et une interface NumPy."},
+    "en": {"description": "An adaptation of the Pink library (ESIEE) for teaching image processing and digital topology, with a C11 core and a NumPy interface."},
+    "links": [{"url": "https://github.com/alainlebret/pink26", "fr": "Code source", "en": "Source code"}, {"url": "https://alainlebret.github.io/pink26/", "fr": "Référence de l’API C", "en": "C API reference"}, {"url": "https://github.com/alainlebret/pink26/releases", "fr": "Versions", "en": "Releases"}]
+  },
+  {"id": "lv223", "tags": "Java · Python · MIT", "status": "online",
+    "fr": {"description": "Un environnement pédagogique multi-agents : un serveur Java simule une planète et une colonie de robots, avec une interface Python pour observer la simulation."},
+    "en": {"description": "A teaching environment for multi-agent systems: a Java server simulates a planet and a robot colony, with a Python interface for observing the simulation."},
+    "links": [{"url": "https://github.com/alainlebret/lv223", "fr": "Code source", "en": "Source code"}]
+  },
+  {"id": "git-statistics", "tags": "Python · MIT", "status": "online",
+    "fr": {"description": "Un outil d’analyse des dépôts Git de projets étudiants : activité des membres d’un groupe, fichiers CSV et rapports PDF. Ces indicateurs demandent une interprétation pédagogique."},
+    "en": {"description": "A tool for analysing student project Git repositories: group member activity, CSV files and PDF reports. These indicators require educational interpretation."},
+    "links": [{"url": "https://github.com/alainlebret/git-statistics", "fr": "Code source", "en": "Source code"}]
+  },
+  {"id": "claude-agents", "tags": "Python · Claude Code · MIT", "status": "beta",
+    "fr": {"description": "Des outils et des workflows d’aide à la préparation de supports d’enseignement en informatique. Version bêta ; les contenus produits nécessitent une relecture."},
+    "en": {"description": "Tools and workflows to help prepare computer science teaching materials. Beta version; generated content requires review."},
+    "links": [{"url": "https://github.com/alainlebret/claude-agents", "fr": "Code source", "en": "Source code"}, {"url": "https://github.com/alainlebret/claude-agents/blob/main/higher-ed-teaching-agents/README.fr.md", "fr": "Documentation (français)", "en": "Documentation (French)"}]
+  }
+]

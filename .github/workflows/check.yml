@@ -1,0 +1,19 @@
+name: Static site checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Rebuild and check the static site
+        run: make
+      - name: Check committed generated files
+        run: git diff --exit-code

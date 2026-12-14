@@ -1,0 +1,104 @@
+[
+  {
+    "title": "Software",
+    "entries": [
+      {
+        "year": "2026",
+        "title": "digitopo: digital topology for Python, in Rust",
+        "authors": "<strong>A. Lebret</strong>",
+        "venue": "Software archived on <em>Zenodo</em> (all versions)",
+        "links": "<a href=\"https://doi.org/10.5281/zenodo.24776638\">DOI 10.5281/zenodo.24776638</a> <a href=\"projects.html\">Portfolio</a>"
+      },
+      {
+        "year": "2026",
+        "title": "LV-223: a planet simulation and a robot colony for teaching multi-agent artificial intelligence",
+        "authors": "<strong>A. Lebret</strong>",
+        "venue": "Software archived on <em>Zenodo</em> (all versions)",
+        "links": "<a href=\"https://doi.org/10.5281/zenodo.24785283\">DOI 10.5281/zenodo.24785283</a> <a href=\"projects.html\">Portfolio</a>"
+      }
+    ]
+  },
+  {
+    "title": "Journal articles",
+    "entries": [
+      {
+        "year": "2017",
+        "title": "Intrinsic profile analysis of intracranial cerebrospinal fluid",
+        "authors": "<strong>A. Lebret</strong>, Y. Kenmochi, T. Tamaki",
+        "venue": "<em>IRBM</em> 38(6):339&ndash;345",
+        "links": "<a href=\"https://doi.org/10.1016/j.irbm.2017.10.001\">DOI 10.1016/j.irbm.2017.10.001</a>"
+      },
+      {
+        "year": "2015",
+        "title": "Volumetric relief map for intracranial cerebrospinal fluid distribution analysis",
+        "authors": "<strong>A. Lebret</strong>, Y. Kenmochi, J. Hodel, A. Rahmouni, P. Decq, &Eacute;. Petit",
+        "venue": "<em>Computerized Medical Imaging and Graphics</em> 44:26&ndash;40",
+        "links": "<a href=\"https://doi.org/10.1016/j.compmedimag.2015.06.001\">DOI 10.1016/j.compmedimag.2015.06.001</a>"
+      },
+      {
+        "year": "2014",
+        "title": "3D mapping of cerebrospinal fluid local volume changes in patients with hydrocephalus treated by surgery: preliminary study",
+        "authors": "J. Hodel, P. Besson, A. Rahmouni, &Eacute;. Petit, <strong>A. Lebret</strong>, B. Grandjacques, O. Outteryck, M. A. Benadjaoud, A. Maraval, A. Luciani, J.-P. Pruvo, P. Decq, X. Leclerc",
+        "venue": "<em>European Radiology</em> 24(1):136&ndash;142",
+        "links": "<a href=\"https://doi.org/10.1007/s00330-013-2990-z\">DOI 10.1007/s00330-013-2990-z</a>"
+      },
+      {
+        "year": "2013",
+        "title": "Cerebrospinal fluid volume analysis for hydrocephalus diagnosis and clinical research",
+        "authors": "<strong>A. Lebret</strong>, J. Hodel, A. Rahmouni, P. Decq, &Eacute;. Petit",
+        "venue": "<em>Computerized Medical Imaging and Graphics</em> 37(3):224&ndash;233",
+        "links": "<a href=\"https://doi.org/10.1016/j.compmedimag.2013.03.005\">DOI 10.1016/j.compmedimag.2013.03.005</a>"
+      },
+      {
+        "year": "2013",
+        "title": "Imaging of the entire cerebrospinal fluid volume with a multistation 3D SPACE MR sequence: feasibility study in patients with hydrocephalus",
+        "authors": "J. Hodel, <strong>A. Lebret</strong>, &Eacute;. Petit, X. Leclerc, M. Zins, A. Vignaud, P. Decq, A. Rahmouni",
+        "venue": "<em>European Radiology</em> 23(6):1450&ndash;1458",
+        "links": "<a href=\"https://doi.org/10.1007/s00330-012-2732-7\">DOI 10.1007/s00330-012-2732-7</a>"
+      }
+    ]
+  },
+  {
+    "title": "Conference papers",
+    "entries": [
+      {
+        "year": "2013",
+        "title": "Relief map of the upper cortical subarachnoid space",
+        "authors": "<strong>A. Lebret</strong>, Y. Kenmochi, J. Hodel, A. Rahmouni, P. Decq, &Eacute;. Petit",
+        "venue": "Computer Assisted Radiology and Surgery (CARS 2013), Heidelberg; <em>International Journal of Computer Assisted Radiology and Surgery</em> 8(Suppl. 1):S282&ndash;S284",
+        "links": ""
+      },
+      {
+        "year": "2012",
+        "title": "Quantification of the cerebrospinal fluid from a new whole body MRI sequence",
+        "authors": "<strong>A. Lebret</strong>, &Eacute;. Petit, B. Durning, J. Hodel, A. Rahmouni, P. Decq",
+        "venue": "SPIE Medical Imaging 2012: Computer-Aided Diagnosis, San Diego; <em>Proc. SPIE</em> 8315, 83153H",
+        "links": "<a href=\"https://doi.org/10.1117/12.906964\">DOI 10.1117/12.906964</a>"
+      }
+    ]
+  },
+  {
+    "title": "Thesis",
+    "entries": [
+      {
+        "year": "2013",
+        "title": "Study on the cerebrospinal fluid volumes (<em>&Eacute;tude des volumes du liquide c&eacute;r&eacute;brospinal</em>)",
+        "authors": "<strong>A. Lebret</strong>; supervisor: &Eacute;. Petit",
+        "venue": "PhD thesis in signal and image processing, Universit&eacute; Paris-Est, defended on 5 December 2013",
+        "links": "<a href=\"https://theses.hal.science/tel-00939308v1\">HAL tel-00939308</a>"
+      }
+    ]
+  },
+  {
+    "title": "Technical report",
+    "entries": [
+      {
+        "year": "2011",
+        "title": "Volume assessment of the cerebrospinal fluid spaces for computer-aided diagnosis",
+        "authors": "<strong>A. Lebret</strong>",
+        "venue": "LISSI, Universit&eacute; Paris-Est",
+        "links": "<a href=\"https://hal.science/hal-00638369\">HAL hal-00638369</a>"
+      }
+    ]
+  }
+]

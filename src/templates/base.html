@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Alain Lebret">
+  <meta name="description" content="$description">
+  <title>$title</title>
+  $robots
+  <link rel="canonical" href="$canonical">
+  $alternates
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alain Lebret">
+  <meta property="og:locale" content="$locale">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:url" content="$canonical">
+  <meta property="og:image" content="$origin/figures/al2.jpg">
+  <meta property="og:image:alt" content="$portrait_alt">
+  <meta name="twitter:card" content="summary">
+  $structured_data
+</head>
+<body>
+  <a class="skip-link" href="#contenu">$skip</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="$home" aria-label="$home_label"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Alain Lebret</a>
+      <nav class="main-nav" aria-label="$nav_label">$navigation</nav>
+      <nav class="language-nav" aria-label="$language_label">$languages</nav>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">$content</main>
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div><a class="footer-name" href="$home">Alain Lebret</a><p>$role</p></div>
+      <nav aria-label="$footer_label"><a href="$about">$about_label</a><a href="$publications">$publications_label</a><a href="$contact">$contact_label</a></nav>
+      <nav aria-label="$profiles_label"><a href="https://github.com/alainlebret">GitHub <span aria-hidden="true">↗</span></a><a href="https://orcid.org/0000-0002-3566-2261">ORCID <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/alain-rene-lebret/">LinkedIn <span aria-hidden="true">↗</span></a></nav>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Alain Lebret</span><span>$footer_note</span></div>
+  </footer>
+</body>
+</html>

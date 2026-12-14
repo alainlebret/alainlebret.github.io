@@ -1,0 +1,172 @@
+[
+  {
+    "id": "odl",
+    "tags": "C · Shell · Git",
+    "status": "online",
+    "fr": {
+      "title": "Outils de développement logiciel",
+      "description": "Le terminal, Vim, les scripts shell, les règles de programmation, la documentation, la compilation, le débogage, les tests, make et Git."
+    },
+    "en": {
+      "title": "Software Development Tools",
+      "description": "The terminal, Vim, shell scripts, coding rules, documentation, compilation, debugging, testing, make and Git."
+    },
+    "links": [
+      {
+        "url": "/courses/odl.pdf",
+        "fr": "Support de cours (PDF, français)",
+        "en": "Lecture notes (PDF, French)"
+      },
+      {
+        "url": "https://github.com/alainlebret/odl-ressources",
+        "fr": "Ressources et exemples",
+        "en": "Resources and examples"
+      }
+    ]
+  },
+  {
+    "id": "os",
+    "tags": "C · POSIX · Rust",
+    "status": "online",
+    "fr": {
+      "title": "Programmation système Unix",
+      "description": "Processus, fichiers, mémoire, communication interprocessus, threads et synchronisation : des mécanismes étudiés à travers des programmes et des expériences."
+    },
+    "en": {
+      "title": "Unix System Programming",
+      "description": "Processes, files, memory, interprocess communication, threads and synchronisation, explored through programs and experiments."
+    },
+    "links": [
+      {
+        "url": "/courses/os.pdf",
+        "fr": "Support de cours (PDF, français)",
+        "en": "Lecture notes (PDF, French)"
+      },
+      {
+        "url": "https://github.com/alainlebret/os",
+        "fr": "Exemples en C et Rust",
+        "en": "Examples in C and Rust"
+      },
+      {
+        "url": "https://alainlebret.github.io/os/fr/",
+        "fr": "Site du cours (français)",
+        "en": "Course website (French)"
+      },
+      {
+        "url": "https://alainlebret.github.io/os/",
+        "fr": "Site du cours (anglais)",
+        "en": "Course website (English)"
+      }
+    ]
+  },
+  {
+    "id": "python",
+    "tags": "Python · Apprentissage automatique / Machine learning",
+    "status": "online",
+    "fr": {
+      "title": "Programmation Python et IA",
+      "description": "Les bases de la programmation Python, puis une introduction à l’apprentissage automatique."
+    },
+    "en": {
+      "title": "Python Programming and AI",
+      "description": "Python programming from the basics, followed by an introduction to machine learning."
+    },
+    "links": [
+      {
+        "url": "https://github.com/alainlebret/python-et-ia-1",
+        "fr": "Bases de Python",
+        "en": "Python basics"
+      },
+      {
+        "url": "https://github.com/alainlebret/python-et-ia-2",
+        "fr": "Python et apprentissage automatique",
+        "en": "Python and machine learning"
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "tags": "Java · Python · Multi-agents",
+    "status": "online",
+    "fr": {
+      "title": "Intelligence artificielle",
+      "description": "Méthodes de résolution, mécanismes de raisonnement, agents et systèmes multi-agents. Un projet de colonie de robots permet d’expérimenter ces notions."
+    },
+    "en": {
+      "title": "Artificial Intelligence",
+      "description": "Problem-solving methods, reasoning mechanisms, agents and multi-agent systems. A robot colony project provides a setting for experiments."
+    },
+    "links": [
+      {
+        "url": "/courses/ia-2024-4ppf.pdf",
+        "fr": "Support de cours (PDF, français, 2024)",
+        "en": "Lecture notes (PDF, French, 2024)"
+      },
+      {
+        "url": "https://github.com/alainlebret/lv223",
+        "fr": "Projet lv223",
+        "en": "lv223 project"
+      }
+    ]
+  },
+  {
+    "id": "image",
+    "tags": "Python · Images",
+    "status": "online",
+    "fr": {
+      "title": "Traitement d’images",
+      "description": "Opérations de base, espaces de couleur, histogrammes, filtrage spatial et fréquentiel, segmentation. Enseignement avec Loïc Simon."
+    },
+    "en": {
+      "title": "Image Processing",
+      "description": "Basic operations, colour spaces, histograms, spatial and frequency filtering, and segmentation. Taught with Loïc Simon."
+    },
+    "links": [
+      {
+        "url": "/courses/traitement_images_4ppf.pdf",
+        "fr": "Support de cours (PDF, français)",
+        "en": "Lecture notes (PDF, French)"
+      },
+      {
+        "url": "/courses/image_processing_4ppf.pdf",
+        "fr": "Support de cours (PDF, anglais)",
+        "en": "Lecture notes (PDF, English)"
+      },
+      {
+        "url": "https://github.com/alainlebret/image-processing",
+        "fr": "Notebooks",
+        "en": "Notebooks"
+      }
+    ]
+  },
+  {
+    "id": "oop",
+    "tags": "C++ · Java",
+    "status": "online",
+    "fr": {
+      "title": "C++ et Java",
+      "description": "Travaux pratiques et exercices d’initiation à la programmation en C++ et en Java."
+    },
+    "en": {
+      "title": "C++ and Java",
+      "description": "Practical work and exercises for introductory courses in C++ and Java."
+    },
+    "links": [
+      {
+        "url": "https://github.com/alainlebret/cpplab",
+        "fr": "Travaux pratiques C++",
+        "en": "C++ practical work"
+      },
+      {
+        "url": "https://github.com/alainlebret/tpjava",
+        "fr": "Travaux pratiques Java",
+        "en": "Java practical work"
+      },
+      {
+        "url": "https://github.com/alainlebret/exercices-java",
+        "fr": "Exercices Java",
+        "en": "Java exercises"
+      }
+    ]
+  }
+]
