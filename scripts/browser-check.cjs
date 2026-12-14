@@ -86,6 +86,7 @@ const evidence = path.resolve(root, '../tmp/review-20261214');
       ['home-fr-320', '/', 320], ['training-fr-desktop', '/formations/', 1440],
       ['training-en-mobile', '/en/training/', 390],
       ['manual-fr-mobile', '/livres/du-pixel-a-la-mesure/', 390],
+      ['articles-fr-desktop', '/articles/', 1440], ['articles-en-mobile', '/en/articles/', 390],
     ];
     for (const [name, route, width] of shots) {
       await page.setViewportSize({width, height: 1000});

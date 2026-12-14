@@ -7,7 +7,7 @@ Référence : `5382c3bfa98d6e25ab5f36b9506adc3113c02325` (`origin/master`).
 
 - `make` : 27 fichiers HTML, dont 19 pages indexables, deux index d’articles
   `noindex`, deux pages d’erreur et quatre redirections historiques.
-- 477 liens locaux et leurs ancres, 44 liens de langue réciproques, 19 entrées
+- 483 liens locaux et leurs ancres, 44 liens de langue réciproques, 19 entrées
   du sitemap : aucune erreur. Titres, descriptions, canonical, hreflang, textes
   alternatifs, identifiants et JSON-LD vérifiés.
 - Canonical, hreflang, Open Graph et sitemap sous `https://alainlebret.com`.
@@ -33,7 +33,7 @@ onglets du propriétaire.
 - Clavier : lien d’évitement et focus sur le contenu ; ouverture d’un détail de
   formation avec Entrée.
 - Quatre redirections HTML historiques et deux réponses 404 locales vérifiées.
-- Huit captures PNG conservées dans `../tmp/review-20261214/screenshots/`.
+- Dix captures PNG conservées dans `../tmp/review-20261214/screenshots/`.
 - Aucune erreur JavaScript de page observée.
 
 Les captures des accueils FR/EN, du mobile 320 px et de la formation française
@@ -69,3 +69,23 @@ corrigé, puis le parcours navigateur complet a réussi.
   éventuel dépôt de pilotage plus récent reste à confronter à cette livraison.
 
 Aucun push, déploiement, changement DNS ou service payant.
+
+
+## Révision éditoriale de la rubrique Articles
+
+Les trois intitulés génériques ont été remplacés par quatre sujets proposés,
+avec un angle détaillé et une provenance interne dans `src/data/article-projects.json`.
+Ils concernent une simulation multiprocessus, le comptage de noyaux cellulaires,
+les surfaces d’occupation du sol autour d’Arcachon et les comparaisons C/Rust.
+Les sources préparatoires ne sont pas assimilées à des expériences complètement
+validées ; aucun résultat nouveau ni article achevé n’est annoncé. Les deux
+index restent `noindex`. Les captures incluent désormais Articles FR sur grand
+écran et Articles EN en largeur mobile.
+
+La relecture distincte a confirmé la cohérence FR/EN et l’absence de surpromesse.
+Deux précisions ont été appliquées : la carte automatisée sert de comparaison,
+sans être présentée comme une vérité terrain, et les identifiants des fiches de
+l’étude multiprocessus ont été corrigés dans la provenance interne.
+
+L’introduction d’enseignement utilise la formulation demandée par Alain :
+langages de programmation, programmation système Unix et traitement d’images.

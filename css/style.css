@@ -206,3 +206,12 @@ th span{display:block;font-size:.6rem;font-weight:400;color:var(--muted)}
 .training-objectives{font-size:.83rem;color:var(--muted);padding-left:1.2rem;margin-top:1rem}
 @media(max-width:1000px){.training-grid{grid-template-columns:1fr}.training-grid .listing-card{padding:26px}.training-grid h3{font-size:1.4rem}}
 @media(max-width:360px){.main-nav{column-gap:1rem;justify-content:flex-start}.main-nav a{font-size:.7rem}.hero .eyebrow{max-width:100%}.book-card :is(h2,h3){font-size:1.35rem}.card-bottom{flex-direction:column;align-items:flex-start}}
+
+.article-projects{display:grid;gap:2.5rem}
+.article-project{border-top:1px solid var(--line);padding-top:1.75rem}
+.article-project-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:1.2rem;margin-bottom:1.1rem}
+.article-project-meta .eyebrow{margin-bottom:0;font-size:.65rem;max-width:65%}
+.article-project-meta .status{flex-shrink:0}
+.article-project h2{font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.35;max-width:720px}
+.article-project>p{font-size:1rem;color:var(--muted);line-height:1.85}
+@media(max-width:620px){.article-project-meta{flex-direction:column;gap:.7rem}.article-project-meta .eyebrow{max-width:100%}.article-projects{gap:2rem}}

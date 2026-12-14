@@ -13,7 +13,7 @@ description des logiciels et des exemples qui l’utilisent.
 
 ## Construire et prévisualiser
 
-Python 3.10 ou plus récent suffit. Aucun paquet Python, framework JavaScript,
+Python 3.12 ou plus récent suffit. Aucun paquet Python, framework JavaScript,
 compte de service ou accès réseau n’est nécessaire à la construction.
 
 ```sh
@@ -47,6 +47,7 @@ ne doivent pas être publiées.
 - `src/data/books.json` : descriptions FR/EN des manuels, langue et statuts par canal.
 - `src/data/courses.json` : enseignements et supports de cours existants.
 - `src/data/projects.json` : présentations FR/EN des logiciels.
+- `src/data/article-projects.json` : sujets proposés, angles et sources des futurs articles FR/EN ; aucune publication ni résultat inédit n’est annoncé.
 - `src/data/training.json` : projets de formation professionnelle, objectifs, public et prérequis, sans session ouverte ni tarif.
 - `src/data/publications.json` : références bibliographiques reprises du site précédent.
 - `src/content/en/project-examples.html` : code, figures, protocoles et mesures conservés.

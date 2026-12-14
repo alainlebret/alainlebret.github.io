@@ -17,7 +17,7 @@ if DOMAIN != 'alainlebret.com':
 ORIGIN = 'https://' + DOMAIN
 TEMPLATE = Template((ROOT / "src/templates/base.html").read_text())
 DATA = {name: json.loads((ROOT / f"src/data/{name}.json").read_text())
-        for name in ("books", "courses", "projects", "publications", "training")}
+        for name in ("books", "courses", "projects", "publications", "training", "article-projects")}
 ROUTES = {
     "home": ("/", "/en/"),
     "books": ("/livres/", "/en/books/"),
@@ -44,6 +44,7 @@ STATUSES = {
     "online": ("Disponible en ligne", "Available online"),
     "beta": ("Disponible en ligne · Bêta", "Available online · Beta"),
     "proposed": ("Projet de formation", "Proposed course"),
+    "article-proposal": ("Sujet proposé", "Proposed topic"),
 }
 GENERATED = []
 
@@ -246,14 +247,20 @@ def projects(lang):
 
 
 def articles(lang):
-    content = heading(lang, tr(lang, 'Notes techniques', 'Technical notes'), label('articles', lang), tr(lang,
-        'Des explications techniques pour relier les mécanismes informatiques, leur mise en œuvre et l’analyse des résultats.',
-        'Technical explanations connecting computing mechanisms, their implementation and the analysis of results.'))
-    topics = tr(lang, ['Mise à jour perdue d’un compteur', 'Limites du rehaussement d’images', 'Mesure de l’accélération parallèle'],
-                ['Lost counter updates', 'Limits of image enhancement', 'Measuring parallel speedup'])
-    content += f'''<section class="container narrow content-section"><p>{tr(lang, 'Cette rubrique est en préparation. Les sujets ci-dessous sont envisagés ; aucun article n’est encore proposé à la lecture.', 'This section is in preparation. The topics below are planned; no article is available to read yet.')}</p><ul class="planned-list">'''
-    content += ''.join(f'<li><h2>{x}</h2>{badge("preparation", lang)}</li>' for x in topics) + '</ul>'
-    content += f'<p>{tr(lang, 'Des exemples de code et des mesures sont déjà accessibles dans les projets.', 'Code examples and measurements are already available in the projects.')}</p>{arrow_link(route("projects", lang), label("projects", lang))}</section>'
+    content = heading(lang, tr(lang, 'Conception, méthodes et mesures', 'Design, methods and measurements'), label('articles', lang), tr(lang,
+        'Programmation système, traitement d’images et expérimentation : des projets d’articles construits autour de problèmes concrets, de choix de méthode et de résultats à examiner.',
+        'Systems programming, image processing and experiments: proposed articles built around concrete problems, methodological choices and results to examine.'))
+    content += '<section class="container narrow content-section"><div class="article-projects">'
+    for project in DATA['article-projects']:
+        text = project[lang]
+        if project.get('book'):
+            book = next(book for book in DATA['books'] if book['id'] == project['book'])
+            related = arrow_link(book[lang]['path'], book[lang]['title'])
+        else:
+            related = arrow_link(route('projects', lang), tr(lang, 'Logiciels et mesures', 'Software and measurements'))
+        content += f'''<article class="article-project"><div class="article-project-meta"><p class="eyebrow">{escape(text['domain'])}</p>{badge(project['status'], lang)}</div>
+          <h2>{escape(text['title'])}</h2><p>{escape(text['description'])}</p>{related}</article>'''
+    content += '</div></section>'
     return content
 
 
@@ -309,7 +316,7 @@ def about(lang):
         'J’enseigne l’informatique et développe des ressources pour comprendre les mécanismes, programmer et expérimenter.',
         'I hold a PhD and am a lecturer in computer science. I develop resources for understanding mechanisms, programming and experimentation.'))
     content += f'''<div class="container about-layout"><aside class="about-portrait"><img src="/figures/al2.jpg" width="350" height="350" alt="{tr(lang, 'Portrait d’Alain Lebret', 'Portrait of Alain Lebret')}"><p>Alain Lebret<br>{tr(lang, 'Enseignant en informatique', 'PhD, Lecturer in Computer Science')}<br>ENSICAEN · Caen</p></aside><article class="prose">
-      <h2>{tr(lang, 'Enseignement', 'Teaching')}</h2><p>{tr(lang, 'J’enseigne l’informatique depuis 1994, notamment le génie logiciel, les langages de programmation et la programmation système Unix. J’exerce à l’ENSICAEN depuis 2016.', 'I have taught computer science since 1994, including software engineering, programming languages and Unix system programming. I have worked at ENSICAEN since 2016.')}</p>
+      <h2>{tr(lang, 'Enseignement', 'Teaching')}</h2><p>{tr(lang, "J’enseigne l’informatique depuis 1994, notamment les langages de programmation, la programmation système Unix et le traitement d'images. J’exerce à l’ENSICAEN depuis 2016.", 'I have taught computer science since 1994, including programming languages, Unix system programming and image processing. I have worked at ENSICAEN since 2016.')}</p>
       <h2>{tr(lang, 'Formation et recherche', 'Education and research')}</h2><p>{tr(lang, 'J’ai obtenu un doctorat en traitement du signal et des images à l’Université Paris-Est en 2013.', 'I obtained a PhD in signal and image processing at Université Paris-Est in 2013.')}</p>
       <p>{tr(lang, 'Ma thèse porte sur l’étude des volumes du liquide cérébrospinal. Mes intérêts comprennent l’analyse d’images, notamment médicales, et la modélisation de systèmes complexes.', 'My thesis concerns the study of cerebrospinal fluid volumes. My interests include image analysis, particularly medical imaging, and the modelling of complex systems.')}</p>
       <p>{arrow_link(route('publications', lang), label('publications', lang))}</p>
