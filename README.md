@@ -7,7 +7,9 @@ Le français est à la racine ; l’anglais est sous `/en/`.
 
 Le site présente Alain Lebret comme **Enseignant en informatique** en français et
 **PhD, Lecturer in Computer Science** en anglais. La biographie présente simplement le domaine
-du doctorat : traitement du signal et des images.
+du doctorat : traitement du signal et des images. La topologie discrète ne doit pas
+être présentée comme une spécialité de l’auteur ; sa mention se limite à la
+description des logiciels et des exemples qui l’utilisent.
 
 ## Construire et prévisualiser
 

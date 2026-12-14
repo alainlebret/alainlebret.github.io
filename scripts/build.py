@@ -150,7 +150,7 @@ def home(lang):
         <p>{tr(lang, 'Programmation système, outils de développement, Python, intelligence artificielle et traitement d’images. Des supports de cours et des dépôts de code à consulter.', 'Systems programming, development tools, Python, artificial intelligence and image processing. Lecture notes and code repositories to explore.')}</p>
         {arrow_link(route('training', lang), tr(lang, 'Consulter les supports', 'Browse teaching materials'))}</article>
         <article class="feature-card"><span class="feature-index" aria-hidden="true">B</span><h3>{tr(lang, 'Logiciels et expérimentations', 'Software and experiments')}</h3>
-        <p>{tr(lang, 'Topologie discrète, analyse d’images, intelligence artificielle classique et expérimentations en Rust. Le code, les exemples et les mesures permettent d’examiner les méthodes.', 'Digital topology, image analysis, classical artificial intelligence and experiments in Rust. Code, examples and measurements provide ways to examine the methods.')}</p>
+        <p>{tr(lang, 'Analyse d’images, intelligence artificielle classique et expérimentations en Rust. Le code, les exemples et les mesures permettent d’examiner les méthodes.', 'Image analysis, classical artificial intelligence and experiments in Rust. Code, examples and measurements provide ways to examine the methods.')}</p>
         {arrow_link(route('projects', lang), tr(lang, 'Voir les projets', 'View projects'))}</article>
       </div>
     </section>
@@ -234,7 +234,7 @@ def projects(lang):
           <h2>{project['id']}</h2><p>{escape(project[lang]['description'])}</p>{links(project['links'], lang)}</article>''')
     content += '<section class="container listing-grid content-section">' + ''.join(cards) + '</section>'
     content += f'''<section class="section section-tinted"><div class="container narrow"><p class="eyebrow">{tr(lang, 'Observer et mesurer', 'Observe and measure')}</p><h2>{tr(lang, 'Exemples et mesures', 'Examples and measurements')}</h2>
-      <p>{tr(lang, 'Les exemples de topologie discrète, les résultats visuels et les tableaux de temps de calcul de l’ancien site sont conservés avec leur code et leurs conditions de mesure. Cette page détaillée est en anglais.', 'The previous website’s digital topology examples, visual results and computation-time tables are retained with their code and measurement conditions.')}</p>
+      <p>{tr(lang, 'Des exemples utilisant digitopo et pink26 associent code, résultats visuels et temps de calcul. La page détaillée, en anglais, précise les conditions de mesure.', 'Examples using digitopo and pink26 combine code, visual results and computation times. The detailed page states the measurement conditions.')}</p>
       <div class="actions">{arrow_link('/en/projects/examples/', tr(lang, 'Consulter les exemples et mesures (anglais)', 'View examples and measurements'))}
       {arrow_link(route('experiments', lang), label('experiments', lang))}</div></div></section>'''
     return content
@@ -256,10 +256,10 @@ def experiments(lang):
     content = heading(lang, tr(lang, 'Méthodes et résultats', 'Methods and results'), label('experiments', lang), tr(lang,
         'Des expériences pour observer les effets d’un algorithme, comparer des implémentations et discuter les conditions d’une mesure.',
         'Experiments to observe an algorithm’s effects, compare implementations and discuss measurement conditions.'))
-    content += f'''<section class="container narrow content-section">{badge('online', lang)}<h2>{tr(lang, 'Topologie discrète et temps de calcul', 'Digital topology and computation times')}</h2>
+    content += f'''<section class="container narrow content-section">{badge('online', lang)}<h2>{tr(lang, 'Traitement d’images et temps de calcul', 'Image processing and computation times')}</h2>
       <p>{tr(lang, 'Les exemples digitopo et pink26 associent code, résultats visuels et tableaux de mesures. Les versions des bibliothèques, les machines et le protocole de mesure sont indiqués sur la page détaillée en anglais.', 'The digitopo and pink26 examples combine code, visual results and measurement tables. Library versions, machines and the measurement protocol are listed on the detailed examples page.')}</p>
       {arrow_link('/en/projects/examples/', tr(lang, 'Code, figures et mesures (anglais)', 'Code, figures and measurements'))}
-      <h2>{tr(lang, 'Lire les résultats avec leur contexte', 'Read results in context')}</h2><p>{tr(lang, 'Un temps de calcul dépend des données, du matériel, des versions et du protocole. Les résultats conservés décrivent les conditions indiquées ; ils ne constituent pas une garantie de performance sur un autre système.', 'Computation times depend on data, hardware, versions and protocol. The retained results describe the stated conditions; they do not guarantee performance on another system.')}</p></section>'''
+      <h2>{tr(lang, 'Lire les résultats avec leur contexte', 'Read results in context')}</h2><p>{tr(lang, 'Un temps de calcul dépend des données, du matériel, des versions et du protocole. Les résultats présentés décrivent les conditions indiquées ; ils ne constituent pas une garantie de performance sur un autre système.', 'Computation times depend on data, hardware, versions and protocol. The reported results describe the stated conditions; they do not guarantee performance on another system.')}</p></section>'''
     return content
 
 
@@ -295,7 +295,7 @@ def publications(lang):
                 venue = tr(lang, 'Logiciel archivé sur Zenodo (toutes versions)', 'Software archived in Zenodo (all versions)')
             content += f'''<li><span class="publication-year">{entry['year']}</span><div><h3>{entry['title']}</h3><p class="authors">{authors}</p><p>{venue}</p><p class="publication-status">{status}</p>{f'<p class="citation-links">{entry_links}</p>' if entry_links else ''}</div></li>'''
         content += '</ol></section>'
-    content += f'<p class="note">{tr(lang, 'Les références sont reprises du site précédent. Un dépôt dans HAL ou un archivage logiciel ne constitue pas, à lui seul, une évaluation par les pairs.', 'References are retained from the previous website. A HAL deposit or software archive does not, by itself, constitute peer review.')}</p></div></div>'
+    content += '</div></div>'
     return content
 
 
@@ -306,7 +306,7 @@ def about(lang):
     content += f'''<div class="container about-layout"><aside class="about-portrait"><img src="/figures/al2.jpg" width="350" height="350" alt="{tr(lang, 'Portrait d’Alain Lebret', 'Portrait of Alain Lebret')}"><p>Alain Lebret<br>{tr(lang, 'Enseignant en informatique', 'PhD, Lecturer in Computer Science')}<br>ENSICAEN · Caen</p></aside><article class="prose">
       <h2>{tr(lang, 'Enseignement', 'Teaching')}</h2><p>{tr(lang, 'J’enseigne l’informatique depuis 1994, notamment le génie logiciel, les langages de programmation et la programmation système Unix. J’exerce à l’ENSICAEN depuis 2016.', 'I have taught computer science since 1994, including software engineering, programming languages and Unix system programming. I have worked at ENSICAEN since 2016.')}</p>
       <h2>{tr(lang, 'Formation et recherche', 'Education and research')}</h2><p>{tr(lang, 'J’ai obtenu un doctorat en traitement du signal et des images à l’Université Paris-Est en 2013.', 'I obtained a PhD in signal and image processing at Université Paris-Est in 2013.')}</p>
-      <p>{tr(lang, 'Ma thèse porte sur l’étude des volumes du liquide cérébrospinal. Mes intérêts comprennent l’analyse d’images, notamment médicales, la topologie discrète et la modélisation de systèmes complexes.', 'My thesis concerns the study of cerebrospinal fluid volumes. My interests include image analysis, particularly medical imaging, digital topology and the modelling of complex systems.')}</p>
+      <p>{tr(lang, 'Ma thèse porte sur l’étude des volumes du liquide cérébrospinal. Mes intérêts comprennent l’analyse d’images, notamment médicales, et la modélisation de systèmes complexes.', 'My thesis concerns the study of cerebrospinal fluid volumes. My interests include image analysis, particularly medical imaging, and the modelling of complex systems.')}</p>
       <p>{arrow_link(route('publications', lang), label('publications', lang))}</p>
       <details class="background-details"><summary>{tr(lang, 'Repères de parcours', 'Background details')}</summary><h3>{tr(lang, 'Formation', 'Education')}</h3><ul>
       <li>{tr(lang, '2013 — Doctorat en traitement du signal et des images, Université Paris-Est.', '2013 — PhD in signal and image processing, Université Paris-Est.')}</li>
@@ -393,10 +393,10 @@ def main():
         for lang in ('fr', 'en'):
             title = book['title'] + tr(lang, ' — Manuel pratique', ' — Practical manual') + ' — Alain Lebret'
             write_page(pair[lang], lang, title, book[lang]['description'], book_page(book, lang), 'books', pair)
-    examples = heading('en', 'Code and experiments', 'Examples and measurements', 'Code, figures and computation-time tables retained from the previous website. These results describe the versions, machines and protocols stated below.')
+    examples = heading('en', 'Code and experiments', 'Examples and measurements', 'Code examples, figures and computation-time tables for the projects below. Results are reported for the stated versions, machines and protocols.')
     examples += '<div class="container"><p class="note">This detailed page is available in English. ' + link('/projets/', 'Résumé des projets en français') + '.</p></div>'
     examples += '<div class="container legacy-examples">' + (ROOT / 'src/content/en/project-examples.html').read_text() + '</div>'
-    write_page('/en/projects/examples/', 'en', 'Examples and measurements — Alain Lebret', 'Code examples, digital topology figures and computation-time measurements for digitopo and pink26.', examples, 'projects')
+    write_page('/en/projects/examples/', 'en', 'Examples and measurements — Alain Lebret', 'Code examples, image processing figures and computation-time measurements for digitopo and pink26.', examples, 'projects')
     for lang in ('fr', 'en'):
         content = heading(lang, '404', tr(lang, 'Page introuvable', 'Page not found'), tr(lang, 'Cette adresse ne correspond à aucune page du site. Vous pouvez reprendre la visite depuis l’accueil ou les ressources.', 'There is no page at this address. You can continue from the home page or the resources.'))
         content += f'<div class="container content-section actions">{arrow_link(route("home", lang), label("home", lang), "button")}{arrow_link(route("books", lang), label("books", lang))}</div>'
