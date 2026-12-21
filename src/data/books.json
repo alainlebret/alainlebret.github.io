@@ -1,0 +1,96 @@
+[
+  {
+    "id": "pixel",
+    "status": "preparation",
+    "status_confirmed": "2026-12-13",
+    "version": null,
+    "license": null,
+    "channels": {
+      "hal": {
+        "status": "planned",
+        "url": null
+      },
+      "print": {
+        "status": "planned",
+        "url": null
+      }
+    },
+    "fr": {
+      "path": "/livres/du-pixel-a-la-mesure/",
+      "topic": "Traitement d’images · Python",
+      "subtitle": "Traitement d’images et analyse quantitative avec Python",
+      "description": "Un manuel pratique issu de mes activités d’enseignement et d’expérimentation, pour choisir, appliquer et comprendre des méthodes de traitement d’images et de mesure.",
+      "objectives": [
+        "Comprendre les principes des méthodes de traitement et d’analyse d’images.",
+        "Mettre en œuvre des traitements avec Python et examiner leurs effets.",
+        "Relier les mesures obtenues aux hypothèses, aux paramètres et aux limites des méthodes."
+      ],
+      "title": "Du pixel à la mesure",
+      "language": "fr"
+    },
+    "en": {
+      "path": "/en/books/from-pixel-to-measurement/",
+      "topic": "Image processing · Python",
+      "subtitle": "Image processing and quantitative analysis with Python",
+      "description": "A practical manual based on my teaching and experiments, for choosing, applying and understanding image processing and measurement methods.",
+      "objectives": [
+        "Understand the principles behind image processing and analysis methods.",
+        "Implement processing methods with Python and examine their effects.",
+        "Relate measurements to the assumptions, parameters and limitations of each method."
+      ],
+      "title": "From Pixels to Measurements",
+      "language": "en"
+    },
+    "languages": [
+      "fr",
+      "en"
+    ]
+  },
+  {
+    "id": "system",
+    "status": "preparation",
+    "status_confirmed": "2026-12-13",
+    "version": null,
+    "license": null,
+    "channels": {
+      "hal": {
+        "status": "planned",
+        "url": null
+      },
+      "print": {
+        "status": "planned",
+        "url": null
+      }
+    },
+    "fr": {
+      "path": "/livres/du-processus-au-systeme/",
+      "topic": "Programmation système · C",
+      "subtitle": "Programmation système en C, POSIX et Windows",
+      "description": "Un manuel pratique issu de mes activités d’enseignement et d’expérimentation, avec des fiches, des expériences et des études de cas pour comprendre et programmer les systèmes.",
+      "objectives": [
+        "Comprendre les mécanismes des processus, de la mémoire et des entrées-sorties.",
+        "Expérimenter la communication, la concurrence et la synchronisation.",
+        "Étudier les interfaces C, POSIX et Windows à partir de cas concrets."
+      ],
+      "title": "Du processus au système",
+      "language": "fr"
+    },
+    "en": {
+      "path": "/en/books/from-process-to-system/",
+      "topic": "Systems programming · C",
+      "subtitle": "Systems programming in C, POSIX and Windows",
+      "description": "A practical manual based on my teaching and experiments, bringing together recipes, experiments and case studies for understanding and programming operating systems.",
+      "objectives": [
+        "Understand processes, memory and input/output mechanisms.",
+        "Experiment with communication, concurrency and synchronisation.",
+        "Study C, POSIX and Windows interfaces through practical cases."
+      ],
+      "title": "From Process to System",
+      "language": "en"
+    },
+    "languages": [
+      "fr",
+      "en"
+    ]
+  }
+]

@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url><loc>https://alainlebret.github.io/</loc></url>
-    <url><loc>https://alainlebret.github.io/resume.html</loc></url>
-    <url><loc>https://alainlebret.github.io/teaching.html</loc></url>
-    <url><loc>https://alainlebret.github.io/projects.html</loc></url>
-    <url><loc>https://alainlebret.github.io/publications.html</loc></url>
+  <url><loc>https://alainlebret.com/</loc></url>
+  <url><loc>https://alainlebret.com/a-propos/</loc></url>
+  <url><loc>https://alainlebret.com/en/</loc></url>
+  <url><loc>https://alainlebret.com/en/about/</loc></url>
+  <url><loc>https://alainlebret.com/en/books/</loc></url>
+  <url><loc>https://alainlebret.com/en/books/from-pixel-to-measurement/</loc></url>
+  <url><loc>https://alainlebret.com/en/books/from-process-to-system/</loc></url>
+  <url><loc>https://alainlebret.com/en/projects/</loc></url>
+  <url><loc>https://alainlebret.com/en/projects/examples/</loc></url>
+  <url><loc>https://alainlebret.com/en/publications/</loc></url>
+  <url><loc>https://alainlebret.com/en/training/</loc></url>
+  <url><loc>https://alainlebret.com/formations/</loc></url>
+  <url><loc>https://alainlebret.com/livres/</loc></url>
+  <url><loc>https://alainlebret.com/livres/du-pixel-a-la-mesure/</loc></url>
+  <url><loc>https://alainlebret.com/livres/du-processus-au-systeme/</loc></url>
+  <url><loc>https://alainlebret.com/projets/</loc></url>
+  <url><loc>https://alainlebret.com/publications/</loc></url>
 </urlset>

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /src/
+Disallow: /scripts/
 
-Sitemap: https://alainlebret.github.io/sitemap.xml
+Sitemap: https://alainlebret.com/sitemap.xml
