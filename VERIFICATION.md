@@ -89,3 +89,15 @@ l’étude multiprocessus ont été corrigés dans la provenance interne.
 
 L’introduction d’enseignement utilise la formulation demandée par Alain :
 langages de programmation, programmation système Unix et traitement d’images.
+
+## Relecture et allègement du 21 décembre 2026
+
+- `make` vérifie 23 pages HTML, 371 liens locaux, 36 liens de langue réciproques
+  et 17 URL canoniques dans le sitemap.
+- Les quatre redirections historiques renvoient à une page valide. Les adresses
+  des 15 anciens PDF de cours et de TP sont retirées avec leurs liens.
+- Le contrôle sous Brave comporte 76 vérifications de pages à quatre largeurs
+  d’écran, la navigation bilingue, le clavier et les réponses 404.
+- La copie historique des 15 PDF est vérifiée dans
+  `../old-alainlebret.github.io/courses/`. Les formulations et brouillons
+  retirés sont récupérables dans la version précédente du dépôt.

@@ -17,13 +17,11 @@ if DOMAIN != 'alainlebret.com':
 ORIGIN = 'https://' + DOMAIN
 TEMPLATE = Template((ROOT / "src/templates/base.html").read_text())
 DATA = {name: json.loads((ROOT / f"src/data/{name}.json").read_text())
-        for name in ("books", "courses", "projects", "publications", "training", "article-projects")}
+        for name in ("books", "projects", "publications")}
 ROUTES = {
     "home": ("/", "/en/"),
     "books": ("/livres/", "/en/books/"),
     "training": ("/formations/", "/en/training/"),
-    "articles": ("/articles/", "/en/articles/"),
-    "experiments": ("/experimentations/", "/en/experiments/"),
     "projects": ("/projets/", "/en/projects/"),
     "publications": ("/publications/", "/en/publications/"),
     "about": ("/a-propos/", "/en/about/"),
@@ -31,20 +29,30 @@ ROUTES = {
 }
 LABELS = {
     "home": ("Accueil", "Home"),
-    "books": ("Livres et ressources", "Books & Resources"),
-    "training": ("Formations", "Training"),
-    "articles": ("Articles", "Articles"),
-    "experiments": ("Expérimentations", "Experiments"),
+    "books": ("Manuels", "Manuals"),
+    "training": ("Enseignement", "Teaching"),
     "projects": ("Projets", "Projects"),
-    "publications": ("Publications scientifiques", "Research Publications"),
+    "publications": ("Publications", "Research Publications"),
     "about": ("À propos", "About"),
+}
+DESCRIPTIONS = {
+    "home": ("Alain Lebret, enseignant en informatique à l’ENSICAEN. Manuels, projets logiciels et publications.",
+             "Alain Lebret, lecturer in computer science at ENSICAEN. Manuals, software projects and publications."),
+    "books": ("Les manuels d’Alain Lebret en programmation système et en traitement d’images.",
+              "Alain Lebret’s manuals on systems programming and image processing."),
+    "training": ("Les enseignements en informatique d’Alain Lebret à l’ENSICAEN.",
+                 "Alain Lebret’s computer science teaching at ENSICAEN."),
+    "projects": ("Logiciels, code et résultats d’expériences en informatique.",
+                 "Software, code and experiment results in computer science."),
+    "publications": ("Les publications d’Alain Lebret en analyse d’images médicales et les logiciels associés.",
+                     "Alain Lebret’s research publications in medical image analysis and related software."),
+    "about": ("Parcours et profils publics d’Alain Lebret, enseignant en informatique à l’ENSICAEN.",
+              "Background and public profiles of Alain Lebret, lecturer in computer science at ENSICAEN."),
 }
 STATUSES = {
     "preparation": ("En préparation", "In preparation"),
     "online": ("Disponible en ligne", "Available online"),
     "beta": ("Disponible en ligne · Bêta", "Available online · Beta"),
-    "proposed": ("Projet de formation", "Proposed course"),
-    "article-proposal": ("Sujet proposé", "Proposed topic"),
 }
 GENERATED = []
 
@@ -92,91 +100,50 @@ def edition_label(book, lang):
 
 def book_cards(lang, level=3):
     cards = []
-    for i, book in enumerate(DATA["books"], 1):
+    for book in DATA["books"]:
         text = book[lang]
         cards.append(f'''<article class="book-card">
-          <div class="card-top"><span class="resource-number" aria-hidden="true">0{i}</span>{badge(book['status'], lang)}</div>
+          <div class="card-top">{badge(book['status'], lang)}</div>
           <p class="eyebrow">{escape(text['topic'])}</p>
           <h{level}>{link(text['path'], text['title'])}</h{level}>
           <p>{escape(text['description'])}</p>
-          <div class="card-bottom"><span>{edition_label(book, lang)}</span>
-          {arrow_link(text['path'], tr(lang, 'Présentation', 'About the manual'))}</div>
+          <div class="card-bottom"><span>{edition_label(book, lang)}</span></div>
         </article>''')
     return '<div class="book-grid">' + ''.join(cards) + '</div>'
 
 
-def distribution(lang):
-    titles = tr(lang, ['HTML gratuit', 'PDF dans HAL', 'Version papier'],
-                ['Free HTML', 'PDF in HAL', 'Print edition'])
-    bodies = tr(lang, [
-        'Lecture gratuite envisagée sur ce site personnel.',
-        'Dépôt des versions stables envisagé, sous réserve d’acceptation.',
-        'Autoédition et impression à la demande envisagées via Amazon KDP.'
-    ], [
-        'Free reading planned on this personal website.',
-        'Deposit of stable versions planned, subject to acceptance.',
-        'Self-published print-on-demand editions planned through Amazon KDP.'
-    ])
-    return '<div class="distribution-grid">' + ''.join(
-        f'<div><span class="step-number" aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{body}</p></div>'
-        for i, (title, body) in enumerate(zip(titles, bodies))) + '</div>'
-
-
 def home(lang):
     name = tr(lang, 'Enseignant en informatique', 'PhD, Lecturer in Computer Science')
-    signature = tr(lang, 'Comprendre,<br>expérimenter,<br><span>programmer.</span>',
-                   'Understand.<br>Experiment.<br><span>Build.</span>')
     intro = tr(lang,
-        'J’enseigne l’informatique et développe des manuels pratiques et des ressources pédagogiques à partir de mes activités d’enseignement et d’expérimentation.',
-        'I teach computer science and develop practical manuals and educational resources based on my teaching and experiments.')
+        'J’enseigne l’informatique à l’ENSICAEN. Mes manuels et projets s’appuient sur des exemples de code et des expériences en programmation système et en traitement d’images.',
+        'I teach computer science at ENSICAEN. My manuals and projects use code examples and experiments in systems programming and image processing.')
     areas = tr(lang, ['Programmation système', 'Traitement d’images', 'Intelligence artificielle classique', 'Expérimentations en Rust'],
                ['Systems programming', 'Image processing', 'Classical artificial intelligence', 'Experiments in Rust'])
     topics = ''.join(f'<li>{x}</li>' for x in areas)
     content = f'''<section class="hero container">
-      <div class="hero-copy"><p class="eyebrow">{tr(lang, 'Informatique · Enseignement · Expérimentation', 'Computer science · Teaching · Experiments')}</p>
-      <h1>{signature}</h1><p class="hero-intro">{intro}</p>
+      <div class="hero-copy">
+      <h1>Alain Lebret</h1><p class="hero-intro">{intro}</p>
       <div class="actions">{arrow_link(route('books', lang), label('books', lang), 'button')}
-      {arrow_link(route('training', lang), tr(lang, 'Les enseignements', 'Teaching'))}</div></div>
+      {arrow_link(route('projects', lang), label('projects', lang))}</div></div>
       <aside class="profile-panel" aria-labelledby="profile-name">
-        <div class="profile-id"><img src="/figures/al2.jpg" width="80" height="80" alt="{tr(lang, 'Portrait d’Alain Lebret', 'Portrait of Alain Lebret')}"><div><h2 id="profile-name">Alain Lebret</h2><p>{name}</p></div></div>
+        <div class="profile-id"><img src="/figures/al2.jpg" width="80" height="80" alt="{tr(lang, 'Portrait d’Alain Lebret', 'Portrait of Alain Lebret')}"><div><h2 id="profile-name">{name}</h2></div></div>
         <p class="profile-location">ENSICAEN · Caen, France</p><div class="profile-rule"></div>
         <p class="eyebrow">{tr(lang, 'Domaines de travail', 'Areas of work')}</p><ul class="area-list">{topics}</ul>
         {arrow_link(route('about', lang), tr(lang, 'Parcours et démarche', 'Background and approach'))}
       </aside>
     </section>
     <section class="section section-tinted"><div class="container">
-      <div class="section-heading"><div><p class="eyebrow">{tr(lang, 'Écrire pour transmettre', 'Writing to teach')}</p><h2>{label('books', lang)}</h2></div>
-      {arrow_link(route('books', lang), tr(lang, 'Toutes les ressources', 'All resources'))}</div>
-      <p class="section-intro">{tr(lang, 'Deux manuels pratiques en préparation, pour relier les principes, le code et l’expérience.', 'Two practical manuals in preparation, connecting principles, code and experiments.')}</p>
+      <div class="section-heading"><h2>{label('books', lang)}</h2></div>
       {book_cards(lang)}
-      <p class="section-note">{tr(lang, 'La lecture HTML gratuite, le dépôt de PDF stables dans HAL et l’autoédition papier sont envisagés. Aucun de ces formats n’est disponible à ce jour.', 'Free HTML reading, stable PDF deposits in HAL and self-published print editions are planned. None of these formats is currently available.')}</p>
-    </div></section>
-    <section class="section container"><div class="section-heading"><div><p class="eyebrow">{tr(lang, 'Apprendre par la pratique', 'Learning through practice')}</p><h2>{tr(lang, 'Enseignements et projets', 'Teaching and projects')}</h2></div></div>
-      <div class="feature-grid">
-        <article class="feature-card"><span class="feature-index" aria-hidden="true">A</span><h3>{tr(lang, 'Supports d’enseignement', 'Teaching materials')}</h3>
-        <p>{tr(lang, 'Programmation système, outils de développement, Python, intelligence artificielle et traitement d’images. Des supports de cours et des dépôts de code à consulter.', 'Systems programming, development tools, Python, artificial intelligence and image processing. Lecture notes and code repositories to explore.')}</p>
-        {arrow_link(route('training', lang), tr(lang, 'Consulter les supports', 'Browse teaching materials'))}</article>
-        <article class="feature-card"><span class="feature-index" aria-hidden="true">B</span><h3>{tr(lang, 'Logiciels et expérimentations', 'Software and experiments')}</h3>
-        <p>{tr(lang, 'Analyse d’images, intelligence artificielle classique et expérimentations en Rust. Le code, les exemples et les mesures permettent d’examiner les méthodes.', 'Image analysis, classical artificial intelligence and experiments in Rust. Code, examples and measurements provide ways to examine the methods.')}</p>
-        {arrow_link(route('projects', lang), tr(lang, 'Voir les projets', 'View projects'))}</article>
-      </div>
-    </section>
-    <section class="method-strip"><div class="container method-inner"><h2>{tr(lang, 'Une démarche documentée.', 'A documented approach.')}</h2><p>{tr(lang, 'Expliquer les mécanismes, préciser les hypothèses, partager le code et discuter les limites des résultats.', 'Explain mechanisms, state assumptions, share code and discuss the limits of the results.')}</p>
-    {arrow_link(route('about', lang) + '#demarche', tr(lang, 'La démarche', 'The approach'))}</div></section>'''
+    </div></section>'''
     return content
 
 
 def books(lang):
-    content = heading(lang, tr(lang, 'Ressources pédagogiques', 'Educational resources'), label('books', lang), tr(lang,
-        'Des manuels pratiques issus de mes activités d’enseignement et d’expérimentation. Ils s’adressent aux étudiants, aux enseignants, aux ingénieurs et aux développeurs.',
-        'Practical manuals based on my teaching and experiments, intended for students, educators, engineers and developers.'))
-    content += f'<section class="container content-section">{book_cards(lang, level=2)}</section>'
-    content += f'''<section class="section section-tinted"><div class="container"><p class="eyebrow">{tr(lang, 'Diffusion envisagée', 'Planned distribution')}</p>
-      <h2>{tr(lang, 'Trois formats, un statut explicite.', 'Three formats, explicit availability.')}</h2>{distribution(lang)}
-      <p class="section-note">{tr(lang, 'Les deux manuels sont en préparation. Aucun dépôt HAL ni aucune édition imprimée ne sont annoncés comme disponibles. HAL est une archive ouverte ; Amazon KDP est un service d’autoédition et d’impression à la demande. Ces canaux ne constituent pas une validation scientifique.', 'Both manuals are in preparation. No HAL deposit or print edition is listed as available. HAL is an open archive; Amazon KDP is a self-publishing and print-on-demand service. These channels do not constitute scientific validation.')}</p></div></section>'''
-    content += f'''<section class="section container narrow"><h2>{tr(lang, 'Autres ressources', 'Other resources')}</h2><p>{tr(lang, 'Les supports de cours déjà disponibles sont regroupés dans la rubrique Enseignements et formations. Les travaux de recherche disposent d’un index distinct.', 'Existing lecture notes are listed under Teaching and training. Research work has a separate index.')}</p>
-      <div class="actions">{arrow_link(route('training', lang), tr(lang, 'Supports d’enseignement', 'Teaching materials'))}{arrow_link(route('publications', lang), label('publications', lang))}</div></section>'''
-    return content
+    content = heading(lang, tr(lang, 'Informatique', 'Computer science'), label('books', lang), tr(lang,
+        'Deux manuels pratiques en préparation, consacrés à la programmation système et au traitement d’images.',
+        'Two practical manuals in preparation, covering systems programming and image processing.'))
+    return content + f'<section class="container content-section">{book_cards(lang, level=2)}</section>'
 
 
 def book_page(book, lang):
@@ -188,46 +155,21 @@ def book_page(book, lang):
     content += f'''<div class="container detail-layout"><article class="prose">
       <p class="lead-paragraph">{escape(text['description'])}</p>
       <h2>{tr(lang, 'Objectifs du manuel', 'Manual objectives')}</h2><ul>{objectives}</ul>
-      <h2>{tr(lang, 'Démarche pédagogique', 'Teaching approach')}</h2><p>{tr(lang, 'Le travail de préparation associe explications, exemples de code et expériences. Les références, les conditions d’exécution et les limites des méthodes doivent permettre d’examiner et de reproduire les résultats.', 'The preparation combines explanations, code examples and experiments. References, execution conditions and method limitations are intended to support examination and reproduction of the results.')}</p>
-      <p>{tr(lang, 'Il s’agit d’un manuel pédagogique, présenté séparément des publications scientifiques de recherche.', 'This is an educational manual, listed separately from scientific research publications.')}</p>
-      <h2>{tr(lang, 'Version et réutilisation', 'Version and reuse')}</h2>
-      <p>{tr(lang, 'Aucune version publique n’est disponible à ce jour. La version, les conditions de réutilisation et les liens vers le code seront précisés lors de la mise en ligne. Aucun ISBN ni aucune date de parution ne sont annoncés.', 'No public version is currently available. Version information, reuse conditions and links to code will be specified when the content becomes available. No ISBN or publication date has been announced.')}</p>
-      </article><aside class="availability" aria-labelledby="availability-title"><p class="eyebrow">{tr(lang, 'Accès au manuel', 'Access to the manual')}</p><h2 id="availability-title">{tr(lang, 'Formats et diffusion', 'Formats and distribution')}</h2>
-      <dl>
-        <div><dt>HTML</dt><dd><strong>{tr(lang, 'Non disponible à ce jour', 'Not currently available')}</strong><span>{tr(lang, 'Lecture gratuite envisagée sur ce site.', 'Free reading planned on this website.')}</span></dd></div>
-        <div><dt>PDF · HAL</dt><dd><strong>{tr(lang, 'Non déposé', 'Not deposited')}</strong><span>{tr(lang, 'Dépôt d’une version stable envisagé, sous réserve d’acceptation.', 'Deposit of a stable version planned, subject to acceptance.')}</span></dd></div>
-        <div><dt>{tr(lang, 'Papier · Amazon KDP', 'Print · Amazon KDP')}</dt><dd><strong>{tr(lang, 'Non disponible à ce jour', 'Not currently available')}</strong><span>{tr(lang, 'Autoédition et impression à la demande envisagées.', 'Self-publishing and print-on-demand planned.')}</span></dd></div>
-      </dl><p class="note">{tr(lang, 'HAL est une archive ouverte. KDP est un service d’autoédition. Ni le dépôt ni la diffusion papier ne constituent une validation scientifique.', 'HAL is an open archive. KDP is a self-publishing service. Neither deposit nor print distribution constitutes scientific validation.')}</p></aside></div>'''
+      </article><aside class="availability" aria-labelledby="availability-title">
+      <h2 id="availability-title">{tr(lang, 'Diffusion prévue', 'Planned publication')}</h2>
+      <ul><li>{tr(lang, 'PDF en libre accès sur HAL, sous réserve d’acceptation du dépôt.', 'Open-access PDF in HAL, subject to acceptance.')}</li>
+      <li>{tr(lang, 'Édition papier via Amazon KDP.', 'Print edition through Amazon KDP.')}</li></ul></aside></div>'''
     return content
 
 
 def training(lang):
-    content = heading(lang, tr(lang, 'Transmission', 'Teaching'), tr(lang, 'Enseignements et formations', 'Teaching and training'), tr(lang,
-        'Des activités d’enseignement en informatique et des projets de formation pour les ingénieurs et les développeurs, fondés sur la pratique et l’expérimentation.',
-        'Computer science teaching and proposed training for engineers and developers, based on practice and experiments.'))
-    content += f'<section class="container content-section"><h2>{tr(lang, "Formation professionnelle", "Professional training")}</h2><p class="section-intro">{tr(lang, "Les thèmes ci-dessous sont des projets de formation. Aucune session n’est ouverte à l’inscription et aucun tarif n’est annoncé. Les modalités seront précisées lorsqu’une offre sera confirmée.", "The topics below are proposed courses. No session is open for registration and no price has been announced. Arrangements will be specified when an offering is confirmed.")}</p><div class="training-grid">'
-    for item in DATA['training']:
-        text = item[lang]
-        objectives = ''.join(f'<li>{escape(objective)}</li>' for objective in text['objectives'])
-        content += f'''<article class="listing-card">{badge(item['status'], lang)}<h3>{escape(text['title'])}</h3><p>{escape(text['description'])}</p>
-          <dl class="training-meta"><dt>{tr(lang, 'Public', 'Audience')}</dt><dd>{escape(text['audience'])}</dd><dt>{tr(lang, 'Prérequis', 'Prerequisites')}</dt><dd>{escape(text['prerequisites'])}</dd></dl>
-          <details><summary>{tr(lang, 'Objectifs envisagés', 'Proposed objectives')}</summary><ul class="training-objectives">{objectives}</ul></details></article>'''
-    content += f'</div><div class="actions">{arrow_link(route("about", lang) + "#contact", tr(lang, "Échanger sur une intervention", "Discuss a training opportunity"))}</div><p class="note">{tr(lang, "Une intervention personnelle ou un projet de formation ne constitue pas une offre institutionnelle de l’ENSICAEN. Le cadre et l’organisme porteur seront précisés pour chaque offre confirmée.", "A personal teaching proposal is not an institutional ENSICAEN offering. The arrangements and provider will be specified for each confirmed course.")}</p></section>'
-    content += f'<div class="container"><h2>{tr(lang, "Supports de mes enseignements", "Materials from my teaching")}</h2><p class="section-intro">{tr(lang, "Les supports de cours et dépôts de code ci-dessous proviennent de mes enseignements à l’ENSICAEN. La langue et le format sont indiqués pour chaque lien.", "The lecture notes and code repositories below come from my teaching at ENSICAEN. Each link indicates the language and format.")}</p></div>'
-    content += f'''<div class="container"><aside class="notice"><h2>{tr(lang, 'Travaux pratiques : intégration à venir', 'Practical work: integration pending')}</h2><p>{tr(lang, 'Les travaux pratiques ont été réécrits. Leur intégration sur ce site est prévue ultérieurement ; les anciennes fiches ne sont pas proposées dans cette sélection.', 'The practical assignments have been rewritten. Their integration into this website is planned for later; the previous handouts are not included in this selection.')}</p></aside></div>'''
-    cards = []
-    for course in DATA['courses']:
-        tags = course['tags']
-        if course['id'] == 'python':
-            tags = tr(lang, 'Python · Apprentissage automatique', 'Python · Machine learning')
-        cards.append(f'''<article class="listing-card" id="{course['id']}"><div class="listing-meta"><p class="eyebrow">{escape(tags)}</p>{badge(course['status'], lang)}</div>
-          <h2>{escape(course[lang]['title'])}</h2><p>{escape(course[lang]['description'])}</p>{links(course['links'], lang)}</article>''')
-    content += '<section class="container listing-grid content-section">' + ''.join(cards) + '</section>'
-    content += f'''<section class="section section-tinted"><div class="container narrow"><p class="eyebrow">{tr(lang, 'Formation professionnelle', 'Professional training')}</p><h2>{tr(lang, 'Thèmes d’intervention', 'Training topics')}</h2>
-      <p>{tr(lang, 'Programmation système, concurrence et performances, traitement d’images : des thèmes pouvant donner lieu à des interventions fondées sur la pratique et l’expérimentation. L’intelligence artificielle classique et les expérimentations en Rust complètent les thèmes de mes ressources d’enseignement.', 'Systems programming, concurrency and performance, and image processing are possible topics for hands-on training and experiments. Classical artificial intelligence and experiments in Rust are additional topics covered in my teaching resources.')}</p>
-      <p>{tr(lang, 'Aucune session ouverte à l’inscription n’est annoncée sur ce site. Les offres éventuelles préciseront leurs objectifs, leur public, leurs prérequis, leur langue et leurs modalités.', 'No session open for registration is announced on this website. Any future offering will specify its objectives, audience, prerequisites, language and arrangements.')}</p>
-      {arrow_link(route('about', lang) + '#contact', tr(lang, 'Échanger sur une intervention', 'Discuss a training opportunity'))}</div></section>'''
-    return content
+    content = heading(lang, 'ENSICAEN', label('training', lang), tr(lang,
+        'J’enseigne les langages de programmation, la programmation système Unix et le traitement d’images.',
+        'I teach programming languages, Unix systems programming and image processing.'))
+    return content + f'''<section class="container narrow content-section">
+      <p>{tr(lang, 'Les étudiants inscrits retrouvent leurs supports de cours et de TP sur Moodle.', 'Enrolled students can find their lecture and practical materials on Moodle.')}</p>
+      {arrow_link(route('books', lang), tr(lang, 'Voir les manuels en préparation', 'View the manuals in preparation'))}
+    </section>'''
 
 
 def projects(lang):
@@ -241,37 +183,7 @@ def projects(lang):
     content += '<section class="container listing-grid content-section">' + ''.join(cards) + '</section>'
     content += f'''<section class="section section-tinted"><div class="container narrow"><p class="eyebrow">{tr(lang, 'Observer et mesurer', 'Observe and measure')}</p><h2>{tr(lang, 'Exemples et mesures', 'Examples and measurements')}</h2>
       <p>{tr(lang, 'Des exemples utilisant digitopo et pink26 associent code, résultats visuels et temps de calcul. La page détaillée, en anglais, précise les conditions de mesure.', 'Examples using digitopo and pink26 combine code, visual results and computation times. The detailed page states the measurement conditions.')}</p>
-      <div class="actions">{arrow_link('/en/projects/examples/', tr(lang, 'Consulter les exemples et mesures (anglais)', 'View examples and measurements'))}
-      {arrow_link(route('experiments', lang), label('experiments', lang))}</div></div></section>'''
-    return content
-
-
-def articles(lang):
-    content = heading(lang, tr(lang, 'Conception, méthodes et mesures', 'Design, methods and measurements'), label('articles', lang), tr(lang,
-        'Programmation système, traitement d’images et expérimentation : des projets d’articles construits autour de problèmes concrets, de choix de méthode et de résultats à examiner.',
-        'Systems programming, image processing and experiments: proposed articles built around concrete problems, methodological choices and results to examine.'))
-    content += '<section class="container narrow content-section"><div class="article-projects">'
-    for project in DATA['article-projects']:
-        text = project[lang]
-        if project.get('book'):
-            book = next(book for book in DATA['books'] if book['id'] == project['book'])
-            related = arrow_link(book[lang]['path'], book[lang]['title'])
-        else:
-            related = arrow_link(route('projects', lang), tr(lang, 'Logiciels et mesures', 'Software and measurements'))
-        content += f'''<article class="article-project"><div class="article-project-meta"><p class="eyebrow">{escape(text['domain'])}</p>{badge(project['status'], lang)}</div>
-          <h2>{escape(text['title'])}</h2><p>{escape(text['description'])}</p>{related}</article>'''
-    content += '</div></section>'
-    return content
-
-
-def experiments(lang):
-    content = heading(lang, tr(lang, 'Méthodes et résultats', 'Methods and results'), label('experiments', lang), tr(lang,
-        'Des expériences pour observer les effets d’un algorithme, comparer des implémentations et discuter les conditions d’une mesure.',
-        'Experiments to observe an algorithm’s effects, compare implementations and discuss measurement conditions.'))
-    content += f'''<section class="container narrow content-section">{badge('online', lang)}<h2>{tr(lang, 'Traitement d’images et temps de calcul', 'Image processing and computation times')}</h2>
-      <p>{tr(lang, 'Les exemples digitopo et pink26 associent code, résultats visuels et tableaux de mesures. Les versions des bibliothèques, les machines et le protocole de mesure sont indiqués sur la page détaillée en anglais.', 'The digitopo and pink26 examples combine code, visual results and measurement tables. Library versions, machines and the measurement protocol are listed on the detailed examples page.')}</p>
-      {arrow_link('/en/projects/examples/', tr(lang, 'Code, figures et mesures (anglais)', 'Code, figures and measurements'))}
-      <h2>{tr(lang, 'Lire les résultats avec leur contexte', 'Read results in context')}</h2><p>{tr(lang, 'Un temps de calcul dépend des données, du matériel, des versions et du protocole. Les résultats présentés décrivent les conditions indiquées ; ils ne constituent pas une garantie de performance sur un autre système.', 'Computation times depend on data, hardware, versions and protocol. The reported results describe the stated conditions; they do not guarantee performance on another system.')}</p></section>'''
+      {arrow_link('/en/projects/examples/', tr(lang, 'Consulter les exemples et mesures (anglais)', 'View examples and measurements'))}</div></section>'''
     return content
 
 
@@ -353,7 +265,7 @@ def person_data(lang):
 
 def write_page(path, lang, title, description, content, key=None, pair=None, index=True):
     navigation = ''.join(f'<a href="{route(item, lang)}"' + (' aria-current="page"' if key == item else '') + f'>{escape(label(item, lang))}</a>'
-                         for item in ('books', 'training', 'articles', 'projects', 'about'))
+                         for item in ('books', 'training', 'projects', 'publications', 'about'))
     alternates = ''
     languages = ''
     if pair:
@@ -389,17 +301,15 @@ def main():
         # Availability must be implemented alongside verified links before a new status can be announced.
         if book['status'] != 'preparation' or any(channel['status'] != 'planned' or channel['url'] for channel in book['channels'].values()):
             raise ValueError('Update availability rendering and verified links before publishing a new book status.')
-    renderers = {'home': home, 'books': books, 'training': training, 'articles': articles,
-                 'experiments': experiments, 'projects': projects, 'publications': publications, 'about': about}
+    renderers = {'home': home, 'books': books, 'training': training, 'projects': projects,
+                 'publications': publications, 'about': about}
     for key, render in renderers.items():
         pair = dict(zip(('fr', 'en'), ROUTES[key]))
         for lang in ('fr', 'en'):
             title = ('Alain Lebret — ' + tr(lang, 'Enseignant en informatique', 'PhD, Lecturer in Computer Science')
                      if key == 'home' else label(key, lang) + ' — Alain Lebret')
-            if key == 'articles':
-                title = tr(lang, 'Articles techniques', 'Technical articles') + ' — Alain Lebret'
-            description = tr(lang, 'Alain Lebret, enseignant en informatique : ', 'Alain Lebret, PhD, Lecturer in Computer Science: ') + tr(lang, 'manuels pratiques, enseignements, code et expérimentations.', 'practical manuals, teaching, code and experiments.') if key == 'home' else label(key, lang) + tr(lang, ' d’Alain Lebret. Ressources et statuts de diffusion.', ' by Alain Lebret. Resources and availability.')
-            write_page(route(key, lang), lang, title, description, render(lang), key, pair, index=key != 'articles')
+            description = tr(lang, *DESCRIPTIONS[key])
+            write_page(route(key, lang), lang, title, description, render(lang), key, pair)
     for book in DATA['books']:
         pair = {lang: book[lang]['path'] for lang in ('fr', 'en')}
         for lang in ('fr', 'en'):
@@ -420,7 +330,7 @@ def main():
 ''')
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{ORIGIN}{path}</loc></url>\n' for path in sorted(GENERATED)) + '</urlset>\n')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /scripts/\n\nSitemap: {ORIGIN}/sitemap.xml\n')
-    print(f'Generated {len(GENERATED)} indexable pages, 2 noindex article indexes, 2 error pages and {len(aliases)} legacy redirects.')
+    print(f'Generated {len(GENERATED)} indexable pages, 2 error pages and {len(aliases)} legacy redirects.')
 
 
 if __name__ == '__main__':

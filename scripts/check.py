@@ -101,6 +101,11 @@ def main():
                 target = target.rstrip('/') + '/index.html'
         return target, unquote(parsed.fragment)
 
+    if (ROOT / 'courses').exists() or any(
+        urlsplit(url).path.startswith('/courses/') for page in pages.values() for url in page.urls
+    ):
+        fail('Archived teaching PDFs must stay outside the published site')
+
     local_links = 0
     counterpart_links = 0
     for name, page in pages.items():
@@ -136,8 +141,6 @@ def main():
             elif other.alternates.get(page.lang) != page.canonicals[0]:
                 fail(f'{name}: non-reciprocal language counterpart {url}')
             counterpart_links += 1
-        if name not in redirects and ('01_tp-' in page.path.read_text() or '09_tp-' in page.path.read_text()):
-            fail(f'{name}: old practical work must not be presented as current')
 
     titles = Counter(page.title for page in pages.values() if page.path.name not in redirects and page.path.name != '404.html')
     for title, count in titles.items():
@@ -160,7 +163,7 @@ def main():
     if errors:
         raise SystemExit('\n'.join(errors))
     print(f'OK: {len(pages)} HTML pages, {local_links} local links, {counterpart_links} reciprocal language links, {len(locations)} sitemap entries.')
-    print('OK: metadata, anchors, JSON-LD, manual statuses and exclusion of old practical-work links.')
+    print('OK: metadata, anchors, JSON-LD, manual statuses and exclusion of archived course PDFs.')
 
 
 if __name__ == '__main__':

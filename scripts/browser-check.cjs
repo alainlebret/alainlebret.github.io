@@ -26,7 +26,7 @@ const evidence = path.resolve(root, '../tmp/review-20261214');
     page.on('pageerror', error => errors.push(error.message));
     const sitemap = await fs.readFile(path.join(root, 'sitemap.xml'), 'utf8');
     const routes = [...sitemap.matchAll(/<loc>https:\/\/alainlebret\.com([^<]*)<\/loc>/g)].map(m => m[1]);
-    routes.push('/articles/', '/en/articles/', '/404.html', '/en/404.html');
+    routes.push('/404.html', '/en/404.html');
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({width, height: 1000});
       for (const route of routes) {
@@ -74,19 +74,19 @@ const evidence = path.resolve(root, '../tmp/review-20261214');
       await page.locator('.language-nav a[lang="fr"]').click();
       assert.equal(new URL(page.url()).pathname, fr);
     }
-    await page.goto(base + '/formations/');
-    assert.equal(await page.locator('a[href*="_tp-"]').count(), 0);
-    assert.equal(await page.locator('.training-grid .status-proposed').count(), 3);
-    await page.locator('.training-grid summary').first().focus();
-    await page.keyboard.press('Enter');
-    assert.equal(await page.locator('.training-grid details').first().getAttribute('open'), '');
+    for (const [training, books] of [['/formations/', '/livres/'], ['/en/training/', '/en/books/']]) {
+      await page.goto(base + training);
+      assert.match(await page.locator('main').innerText(), /Moodle/);
+      assert.equal(await page.locator('a[href^="/courses/"]').count(), 0);
+      await page.locator(`main a[href="${books}"]`).click();
+      assert.equal(new URL(page.url()).pathname, books);
+    }
     const shots = [
       ['home-fr-desktop', '/', 1440], ['home-en-desktop', '/en/', 1440],
       ['home-fr-mobile', '/', 390], ['home-en-mobile', '/en/', 390],
       ['home-fr-320', '/', 320], ['training-fr-desktop', '/formations/', 1440],
       ['training-en-mobile', '/en/training/', 390],
       ['manual-fr-mobile', '/livres/du-pixel-a-la-mesure/', 390],
-      ['articles-fr-desktop', '/articles/', 1440], ['articles-en-mobile', '/en/articles/', 390],
     ];
     for (const [name, route, width] of shots) {
       await page.setViewportSize({width, height: 1000});
@@ -98,7 +98,7 @@ const evidence = path.resolve(root, '../tmp/review-20261214');
     assert.deepEqual(errors, [], 'Browser errors');
     const report = {date: new Date().toISOString(), browser: browser.version(), origin: base,
       viewportChecks: results, captures, errors, checks: ['legacy redirects', '404 responses', 'keyboard skip link',
-        'keyboard disclosure', 'equivalent language navigation', 'no old practical-work links', 'three proposed courses']};
+        'equivalent language navigation', 'teaching and manuals links']};
     await fs.writeFile(path.join(evidence, 'browser-check.json'), JSON.stringify(report, null, 2) + '\n');
     console.log(`OK: ${results.length} page/viewport checks, ${captures.length} screenshots, keyboard and language journeys, redirects and 404s.`);
     console.log(evidence);

@@ -45,10 +45,7 @@ ne doivent pas être publiées.
 
 - `src/templates/base.html` : gabarit partagé, navigation, métadonnées et pied de page.
 - `src/data/books.json` : descriptions FR/EN des manuels, langue et statuts par canal.
-- `src/data/courses.json` : enseignements et supports de cours existants.
 - `src/data/projects.json` : présentations FR/EN des logiciels.
-- `src/data/article-projects.json` : sujets proposés, angles et sources des futurs articles FR/EN ; aucune publication ni résultat inédit n’est annoncé.
-- `src/data/training.json` : projets de formation professionnelle, objectifs, public et prérequis, sans session ouverte ni tarif.
 - `src/data/publications.json` : références bibliographiques reprises du site précédent.
 - `src/content/en/project-examples.html` : code, figures, protocoles et mesures conservés.
 - `scripts/build.py` : construction déterministe, textes des pages et routes FR/EN.
@@ -62,23 +59,14 @@ Les titres anglais sont **From Pixels to Measurements** et **From Process to
 System**, repris des sources des ouvrages. Chaque langue possède son titre et
 sa mention de langue ; les pages anglaises décrivent les versions anglaises.
 
-Les deux manuels sont **en préparation, sans dépôt HAL**, selon la confirmation
-d’Alain du 13 décembre 2026. La lecture HTML gratuite, le dépôt de PDF stables
-dans HAL sous réserve d’acceptation et l’autoédition papier via Amazon KDP sont
-des canaux envisagés. Aucun lien de disponibilité n’est inventé. Lors d’un
-changement de statut, mettre à jour les données, les textes de disponibilité et
-les liens vérifiés ; le générateur refuse un changement de statut non accompagné
-d’une adaptation de l’affichage.
+Les deux manuels sont en préparation. Leur fiche présente le contenu et la
+diffusion prévue, avec un PDF en libre accès sur HAL sous réserve d’acceptation
+et une édition papier via Amazon KDP. Ajouter les liens quand ils sont publics
+et vérifiés.
 
-## Travaux pratiques : intégration reportée
-
-Les TP ont été réécrits. Les nouvelles sources seront récupérées ultérieurement
-dans `~/Documents/academic/teaching`, à la demande d’Alain.
-
-Les anciens PDF sont conservés dans `courses/` pour préserver leurs adresses
-historiques, mais les nouvelles pages ne proposent **aucun lien vers ces anciens
-TP**. Les supports de cours conservés et les dépôts de code restent accessibles.
-Ne pas recopier les anciens TP dans les nouvelles listes de ressources.
+Les supports de cours et de TP restent accessibles aux étudiants inscrits sur
+Moodle. La copie historique `../old-alainlebret.github.io/courses/` conserve
+les anciens PDF.
 
 ## Migration et hébergement
 
@@ -103,27 +91,35 @@ n’est jamais réécrit par le générateur. L’origine HTTPS des canonical, h
 Open Graph et sitemap est lue depuis ce fichier. Les liens absolus des autres
 projets GitHub Pages restent leurs propres URL de documentation.
 
-Les index d’articles encore en préparation sont `noindex` et exclus du sitemap.
-Les livres ont de vraies pages de présentation avec leur statut actuel ; aucun
-lien de lecture ne suggère la publication d’un manuscrit encore en préparation.
+## Mettre à jour le site sur GitHub
 
-Après validation humaine, la branche pourra être intégrée à `master`, avec le
-mode GitHub Pages déjà configuré par Alain. Aucune poussée vers GitHub, fusion,
-publication, modification de DNS ou souscription n’est effectuée ici.
+Quand la refonte est prête, vérifier `make` et `git status --short` dans le
+dossier du site. Publier les changements de la branche de refonte et ouvrir une
+pull request vers `master`.
 
-Le déploiement pourra être annulé par un revert du commit de refonte ; conserver
-le `CNAME` et la configuration de la référence initiale. Voir `MIGRATION.md`.
+```sh
+git add -A
+git diff --cached --stat
+git commit -m "Alléger le contenu du site personnel"
+git push -u origin feat/site-bilingue-alainlebret-com
+```
+
+Dans **Settings → Pages**, vérifier que la source de publication est
+`master` à la racine du dépôt. Après validation de la pull request et de
+son contrôle automatique, la fusion déclenche le déploiement. Garder
+`alainlebret.com` comme domaine personnalisé.
+
+Après le déploiement, vérifier les accueils français et anglais et le
+[sitemap](https://alainlebret.com/sitemap.xml). Dans Search Console, soumettre
+ce sitemap et demander l’indexation de l’accueil canonique.
 
 ## Vérifications
 
 `make check` contrôle les liens locaux et leurs ancres, les métadonnées, les
 alternates FR/EN réciproques, les identifiants HTML, les statuts des manuels,
-l’absence de liens vers les anciens TP et le contenu du sitemap.
+l’absence des PDF de cours archivés et le contenu du sitemap.
 
-Les PDF sont repris sans modification ; les références et les URL externes
-proviennent de l’ancien site. Leur disponibilité distante et le contenu
-scientifique des documents ne sont pas audités par ce contrôle local.
-
+Les références scientifiques et les liens externes font l’objet de vérifications distinctes.
 
 Une vérification navigateur facultative utilise Playwright et un navigateur
 Chromium déjà installé. Elle n’ajoute aucune dépendance au site public :

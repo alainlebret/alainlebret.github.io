@@ -6,10 +6,6 @@
     "version": null,
     "license": null,
     "channels": {
-      "html": {
-        "status": "planned",
-        "url": null
-      },
       "hal": {
         "status": "planned",
         "url": null
@@ -57,10 +53,6 @@
     "version": null,
     "license": null,
     "channels": {
-      "html": {
-        "status": "planned",
-        "url": null
-      },
       "hal": {
         "status": "planned",
         "url": null

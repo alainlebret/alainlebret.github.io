@@ -11,11 +11,11 @@ Référence : `5382c3bfa98d6e25ab5f36b9506adc3113c02325` sur `origin/master`.
 | --- | --- | --- |
 | `/` ou `/index.html` | `/` | Nouvelle page d’accueil française ; anglais sous `/en/`. |
 | `/resume.html` | `/en/about/` | Redirection HTML avec lien de repli, canonical et noindex. |
-| `/teaching.html` | `/en/training/` | Redirection HTML ; anciens TP retirés de la sélection. |
+| `/teaching.html` | `/en/training/` | Redirection HTML vers la présentation des enseignements. |
 | `/projects.html` | `/en/projects/` | Redirection HTML ; exemples détaillés sous `/en/projects/examples/`. |
 | `/publications.html` | `/en/publications/` | Redirection HTML ; références conservées et classées par type. |
 | `/404.html` | `/404.html` | Page d’erreur française, équivalent `/en/404.html`. |
-| `/courses/*` | Identique | PDF et fichiers conservés à l’identique. |
+| `/courses/*` | — | PDF de cours et de TP retirés du site public et conservés dans la copie historique. |
 | `/figures/*` | Identique | Images, scripts sources et données de mesure conservés à l’identique. |
 | `/google1db3c865cbee7f37.html` | Identique | Fichier historique de vérification de propriété conservé. |
 
@@ -36,9 +36,10 @@ restent des liens externes absolus et ne sont pas remplacés par des copies.
   annoté ; aucun `hreflang` ne prétend à une traduction intégrale inexistante.
 - La présentation de `claude-agents` reste factuelle et indique son statut bêta,
   sans reprendre les effectifs d’agents ni promettre une validation automatique.
-- Les supports de cours existants sont conservés. Les anciens TP restent
-  accessibles par leurs adresses historiques mais sont absents des nouvelles
-  listes. Les TP réécrits de `~/Documents/academic/teaching` seront intégrés plus tard.
+- La page Enseignement situe l’activité à l’ENSICAEN. Les supports de cours
+  et de TP sont réservés aux étudiants sur Moodle.
+- Les projets d’articles et de formation restent dans l’historique Git.
+  La page Projets mène directement aux exemples et mesures.
 - Les gabarits de recherche fictifs commentés de l’ancienne page projets ne sont
   pas repris. Aucune couverture de livre ni adresse de courriel n’est inventée.
 
@@ -50,12 +51,9 @@ puis reportée dans `src/content/en/project-examples.html` et les données conce
 
 ## Avant publication
 
-Relire les textes et la traduction ; vérifier les liens externes, les droits et
-les versions des supports de cours ; intégrer les nouveaux TP lors de l’étape
-prévue. Leurs anciens fichiers ne constituent pas les nouveaux supports.
-Les licences des différents documents et dépôts restent propres à ces contenus ;
-aucune licence globale de réutilisation n’a été inventée pour le portail.
-
+Vérifier la construction avec `make` et suivre la procédure de
+[publication](README.md#mettre-à-jour-le-site-sur-github). Les licences des
+documents et dépôts restent propres à ces contenus.
 
 ## Domaine, configuration et retour arrière
 
