@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="author" content="Alain Lebret">
-  <meta name="description" content="A practical manual based on my teaching and experiments, bringing together recipes, experiments and case studies for understanding and programming operating systems.">
+  <meta name="description" content="A manual on how C programs use processes, files and memory. It starts with Unix/POSIX and experiments on Linux, with native Windows interfaces planned as an extension.">
   <title>From Process to System — Practical manual — Alain Lebret</title>
 
   <link rel="canonical" href="https://alainlebret.com/en/books/from-process-to-system/">
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="Alain Lebret">
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="From Process to System — Practical manual — Alain Lebret">
-  <meta property="og:description" content="A practical manual based on my teaching and experiments, bringing together recipes, experiments and case studies for understanding and programming operating systems.">
+  <meta property="og:description" content="A manual on how C programs use processes, files and memory. It starts with Unix/POSIX and experiments on Linux, with native Windows interfaces planned as an extension.">
   <meta property="og:url" content="https://alainlebret.com/en/books/from-process-to-system/">
   <meta property="og:image" content="https://alainlebret.com/figures/al2.jpg">
   <meta property="og:image:alt" content="Portrait of Alain Lebret">
@@ -35,9 +35,11 @@
       <nav class="language-nav" aria-label="Language"><a lang="fr" hreflang="fr" href="/livres/du-processus-au-systeme/">FR</a><a lang="en" hreflang="en" href="/en/books/from-process-to-system/" aria-current="page">EN</a></nav>
     </div>
   </header>
-  <main id="contenu" tabindex="-1"><div class="container breadcrumb"><a href="/en/books/">← Manuals</a></div><section class="page-heading container"><p class="eyebrow">Practical manual · English</p><h1>From Process to System</h1><p class="page-intro">Systems programming in C, POSIX and Windows</p></section><div class="container book-status"><span class="status status-preparation">In preparation</span></div><div class="container detail-layout"><article class="prose">
-      <p class="lead-paragraph">A practical manual based on my teaching and experiments, bringing together recipes, experiments and case studies for understanding and programming operating systems.</p>
-      <h2>Manual objectives</h2><ul><li>Understand processes, memory and input/output mechanisms.</li><li>Experiment with communication, concurrency and synchronisation.</li><li>Study C, POSIX and Windows interfaces through practical cases.</li></ul>
+  <main id="contenu" tabindex="-1"><div class="container breadcrumb"><a href="/en/books/">← Manuals</a></div><section class="page-heading container"><p class="eyebrow">Practical manual · English</p><h1>From Process to System</h1><p class="page-intro">Systems programming in C on Unix/POSIX and Windows</p></section><div class="container book-status"><span class="status status-preparation">In preparation</span></div><div class="container detail-layout"><article class="prose">
+      <p class="lead-paragraph">A manual on how C programs use processes, files and memory. It starts with Unix/POSIX and experiments on Linux, with native Windows interfaces planned as an extension.</p>
+      <h2>Who is the manual for?</h2><p>Engineering students, graduate students and practicing engineers who know the basics of C and want to learn systems programming.</p>
+      <h2>Topics covered</h2><ul><li>Follow a program’s execution, its child processes and their termination status.</li><li>Understand how file descriptors and pipes support communication between processes.</li><li>Share data and coordinate access with synchronization mechanisms.</li></ul>
+      <h2>How do you copy a stream when a write is partial?</h2><p>A call to write() can write fewer bytes than requested. The recipe in preparation demonstrates how to resume at the first remaining byte and check that the copy is complete.</p>
       </article><aside class="availability" aria-labelledby="availability-title">
       <h2 id="availability-title">Planned publication</h2>
       <ul><li>Open-access PDF in HAL, subject to acceptance.</li>

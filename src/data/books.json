@@ -19,27 +19,33 @@
       "path": "/livres/du-pixel-a-la-mesure/",
       "topic": "Traitement d’images · Python",
       "subtitle": "Traitement d’images et analyse quantitative avec Python",
-      "description": "Un manuel pratique issu de mes activités d’enseignement et d’expérimentation, pour choisir, appliquer et comprendre des méthodes de traitement d’images et de mesure.",
+      "description": "Un guide en Python pour passer d’une image ou d’un volume à une mesure, du choix des traitements à la vérification des résultats.",
       "objectives": [
-        "Comprendre les principes des méthodes de traitement et d’analyse d’images.",
-        "Mettre en œuvre des traitements avec Python et examiner leurs effets.",
-        "Relier les mesures obtenues aux hypothèses, aux paramètres et aux limites des méthodes."
+        "Lire une image, manipuler ses pixels avec NumPy et choisir les bons prétraitements.",
+        "Construire un masque, séparer des objets et mesurer leurs propriétés avec SciPy et scikit-image.",
+        "Comparer les mesures à une référence et examiner leur sensibilité aux paramètres."
       ],
       "title": "Du pixel à la mesure",
-      "language": "fr"
+      "language": "fr",
+      "audience": "Étudiants de master, ingénieurs et scientifiques qui utilisent des images 2D ou des volumes 3D. Des bases en Python et en représentation des images sont utiles.",
+      "example_question": "Comment compter des noyaux cellulaires qui se touchent ?",
+      "example": "Un seuil peut réunir plusieurs noyaux dans une seule région. L’étude en préparation examine comment les séparer et comparer le comptage aux annotations de référence."
     },
     "en": {
       "path": "/en/books/from-pixel-to-measurement/",
       "topic": "Image processing · Python",
       "subtitle": "Image processing and quantitative analysis with Python",
-      "description": "A practical manual based on my teaching and experiments, for choosing, applying and understanding image processing and measurement methods.",
+      "description": "A Python guide to extracting measurements from images and volumes, from choosing processing steps to checking the results.",
       "objectives": [
-        "Understand the principles behind image processing and analysis methods.",
-        "Implement processing methods with Python and examine their effects.",
-        "Relate measurements to the assumptions, parameters and limitations of each method."
+        "Read an image, work with its pixels in NumPy and select suitable preprocessing steps.",
+        "Build a mask, separate objects and measure their properties with SciPy and scikit-image.",
+        "Compare measurements against a reference and examine their sensitivity to parameter choices."
       ],
       "title": "From Pixels to Measurements",
-      "language": "en"
+      "language": "en",
+      "audience": "Graduate students, engineers and scientists who work with 2D images or 3D volumes. Basic Python and familiarity with image representation are helpful.",
+      "example_question": "How can you count cell nuclei that touch?",
+      "example": "A threshold can merge several nuclei into a single region. The case study in preparation examines how to separate them and compare the count with reference annotations."
     },
     "languages": [
       "fr",
@@ -65,28 +71,34 @@
     "fr": {
       "path": "/livres/du-processus-au-systeme/",
       "topic": "Programmation système · C",
-      "subtitle": "Programmation système en C, POSIX et Windows",
-      "description": "Un manuel pratique issu de mes activités d’enseignement et d’expérimentation, avec des fiches, des expériences et des études de cas pour comprendre et programmer les systèmes.",
+      "subtitle": "Programmation système en C sous Unix/POSIX et Windows",
+      "description": "Un manuel pour comprendre comment un programme en C utilise les processus, les fichiers et la mémoire. Le parcours prend Unix/POSIX pour base, avec des expériences sous Linux et une extension Windows prévue.",
       "objectives": [
-        "Comprendre les mécanismes des processus, de la mémoire et des entrées-sorties.",
-        "Expérimenter la communication, la concurrence et la synchronisation.",
-        "Étudier les interfaces C, POSIX et Windows à partir de cas concrets."
+        "Suivre l’exécution d’un programme, ses processus enfants et leurs états de terminaison.",
+        "Comprendre le rôle des descripteurs de fichiers et des tubes dans les échanges entre processus.",
+        "Partager des données et coordonner les accès avec les mécanismes de synchronisation."
       ],
       "title": "Du processus au système",
-      "language": "fr"
+      "language": "fr",
+      "audience": "Élèves ingénieurs, étudiants de master et ingénieurs qui connaissent déjà les bases du C et souhaitent découvrir la programmation système.",
+      "example_question": "Comment copier un flux quand une écriture est partielle ?",
+      "example": "Un appel à write() peut écrire moins d’octets que demandé. La fiche en préparation montre comment reprendre au premier octet restant et vérifier que la copie est complète."
     },
     "en": {
       "path": "/en/books/from-process-to-system/",
       "topic": "Systems programming · C",
-      "subtitle": "Systems programming in C, POSIX and Windows",
-      "description": "A practical manual based on my teaching and experiments, bringing together recipes, experiments and case studies for understanding and programming operating systems.",
+      "subtitle": "Systems programming in C on Unix/POSIX and Windows",
+      "description": "A manual on how C programs use processes, files and memory. It starts with Unix/POSIX and experiments on Linux, with native Windows interfaces planned as an extension.",
       "objectives": [
-        "Understand processes, memory and input/output mechanisms.",
-        "Experiment with communication, concurrency and synchronisation.",
-        "Study C, POSIX and Windows interfaces through practical cases."
+        "Follow a program’s execution, its child processes and their termination status.",
+        "Understand how file descriptors and pipes support communication between processes.",
+        "Share data and coordinate access with synchronization mechanisms."
       ],
       "title": "From Process to System",
-      "language": "en"
+      "language": "en",
+      "audience": "Engineering students, graduate students and practicing engineers who know the basics of C and want to learn systems programming.",
+      "example_question": "How do you copy a stream when a write is partial?",
+      "example": "A call to write() can write fewer bytes than requested. The recipe in preparation demonstrates how to resume at the first remaining byte and check that the copy is complete."
     },
     "languages": [
       "fr",

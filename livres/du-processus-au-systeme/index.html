@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="author" content="Alain Lebret">
-  <meta name="description" content="Un manuel pratique issu de mes activités d’enseignement et d’expérimentation, avec des fiches, des expériences et des études de cas pour comprendre et programmer les systèmes.">
+  <meta name="description" content="Un manuel pour comprendre comment un programme en C utilise les processus, les fichiers et la mémoire. Le parcours prend Unix/POSIX pour base, avec des expériences sous Linux et une extension Windows prévue.">
   <title>Du processus au système — Manuel pratique — Alain Lebret</title>
 
   <link rel="canonical" href="https://alainlebret.com/livres/du-processus-au-systeme/">
@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="Alain Lebret">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Du processus au système — Manuel pratique — Alain Lebret">
-  <meta property="og:description" content="Un manuel pratique issu de mes activités d’enseignement et d’expérimentation, avec des fiches, des expériences et des études de cas pour comprendre et programmer les systèmes.">
+  <meta property="og:description" content="Un manuel pour comprendre comment un programme en C utilise les processus, les fichiers et la mémoire. Le parcours prend Unix/POSIX pour base, avec des expériences sous Linux et une extension Windows prévue.">
   <meta property="og:url" content="https://alainlebret.com/livres/du-processus-au-systeme/">
   <meta property="og:image" content="https://alainlebret.com/figures/al2.jpg">
   <meta property="og:image:alt" content="Portrait d’Alain Lebret">
@@ -35,9 +35,11 @@
       <nav class="language-nav" aria-label="Langue"><a lang="fr" hreflang="fr" href="/livres/du-processus-au-systeme/" aria-current="page">FR</a><a lang="en" hreflang="en" href="/en/books/from-process-to-system/">EN</a></nav>
     </div>
   </header>
-  <main id="contenu" tabindex="-1"><div class="container breadcrumb"><a href="/livres/">← Manuels</a></div><section class="page-heading container"><p class="eyebrow">Manuel pratique · Français</p><h1>Du processus au système</h1><p class="page-intro">Programmation système en C, POSIX et Windows</p></section><div class="container book-status"><span class="status status-preparation">En préparation</span></div><div class="container detail-layout"><article class="prose">
-      <p class="lead-paragraph">Un manuel pratique issu de mes activités d’enseignement et d’expérimentation, avec des fiches, des expériences et des études de cas pour comprendre et programmer les systèmes.</p>
-      <h2>Objectifs du manuel</h2><ul><li>Comprendre les mécanismes des processus, de la mémoire et des entrées-sorties.</li><li>Expérimenter la communication, la concurrence et la synchronisation.</li><li>Étudier les interfaces C, POSIX et Windows à partir de cas concrets.</li></ul>
+  <main id="contenu" tabindex="-1"><div class="container breadcrumb"><a href="/livres/">← Manuels</a></div><section class="page-heading container"><p class="eyebrow">Manuel pratique · Français</p><h1>Du processus au système</h1><p class="page-intro">Programmation système en C sous Unix/POSIX et Windows</p></section><div class="container book-status"><span class="status status-preparation">En préparation</span></div><div class="container detail-layout"><article class="prose">
+      <p class="lead-paragraph">Un manuel pour comprendre comment un programme en C utilise les processus, les fichiers et la mémoire. Le parcours prend Unix/POSIX pour base, avec des expériences sous Linux et une extension Windows prévue.</p>
+      <h2>À qui s’adresse le manuel ?</h2><p>Élèves ingénieurs, étudiants de master et ingénieurs qui connaissent déjà les bases du C et souhaitent découvrir la programmation système.</p>
+      <h2>Au programme</h2><ul><li>Suivre l’exécution d’un programme, ses processus enfants et leurs états de terminaison.</li><li>Comprendre le rôle des descripteurs de fichiers et des tubes dans les échanges entre processus.</li><li>Partager des données et coordonner les accès avec les mécanismes de synchronisation.</li></ul>
+      <h2>Comment copier un flux quand une écriture est partielle ?</h2><p>Un appel à write() peut écrire moins d’octets que demandé. La fiche en préparation montre comment reprendre au premier octet restant et vérifier que la copie est complète.</p>
       </article><aside class="availability" aria-labelledby="availability-title">
       <h2 id="availability-title">Diffusion prévue</h2>
       <ul><li>PDF en libre accès sur HAL, sous réserve d’acceptation du dépôt.</li>

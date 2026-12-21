@@ -115,8 +115,8 @@ def book_cards(lang, level=3):
 def home(lang):
     name = tr(lang, 'Enseignant en informatique', 'PhD, Lecturer in Computer Science')
     intro = tr(lang,
-        'J’enseigne l’informatique à l’ENSICAEN. Mes manuels et projets s’appuient sur des exemples de code et des expériences en programmation système et en traitement d’images.',
-        'I teach computer science at ENSICAEN. My manuals and projects use code examples and experiments in systems programming and image processing.')
+        'J’enseigne l’informatique à l’ENSICAEN. Je prépare deux manuels pratiques, l’un sur la programmation système en C, l’autre sur le traitement d’images avec Python.',
+        'I teach computer science at ENSICAEN. I am writing two practical manuals, one on systems programming in C and the other on image processing with Python.')
     areas = tr(lang, ['Programmation système', 'Traitement d’images', 'Intelligence artificielle classique', 'Expérimentations en Rust'],
                ['Systems programming', 'Image processing', 'Classical artificial intelligence', 'Experiments in Rust'])
     topics = ''.join(f'<li>{x}</li>' for x in areas)
@@ -154,7 +154,9 @@ def book_page(book, lang):
     objectives = ''.join(f'<li>{escape(item)}</li>' for item in text['objectives'])
     content += f'''<div class="container detail-layout"><article class="prose">
       <p class="lead-paragraph">{escape(text['description'])}</p>
-      <h2>{tr(lang, 'Objectifs du manuel', 'Manual objectives')}</h2><ul>{objectives}</ul>
+      <h2>{tr(lang, 'À qui s’adresse le manuel ?', 'Who is the manual for?')}</h2><p>{escape(text['audience'])}</p>
+      <h2>{tr(lang, 'Au programme', 'Topics covered')}</h2><ul>{objectives}</ul>
+      <h2>{escape(text['example_question'])}</h2><p>{escape(text['example'])}</p>
       </article><aside class="availability" aria-labelledby="availability-title">
       <h2 id="availability-title">{tr(lang, 'Diffusion prévue', 'Planned publication')}</h2>
       <ul><li>{tr(lang, 'PDF en libre accès sur HAL, sous réserve d’acceptation du dépôt.', 'Open-access PDF in HAL, subject to acceptance.')}</li>
@@ -166,9 +168,16 @@ def training(lang):
     content = heading(lang, 'ENSICAEN', label('training', lang), tr(lang,
         'J’enseigne les langages de programmation, la programmation système Unix et le traitement d’images.',
         'I teach programming languages, Unix systems programming and image processing.'))
-    return content + f'''<section class="container narrow content-section">
-      <p>{tr(lang, 'Les étudiants inscrits retrouvent leurs supports de cours et de TP sur Moodle.', 'Enrolled students can find their lecture and practical materials on Moodle.')}</p>
-      {arrow_link(route('books', lang), tr(lang, 'Voir les manuels en préparation', 'View the manuals in preparation'))}
+    system = next(book[lang] for book in DATA['books'] if book['id'] == 'system')
+    pixel = next(book[lang] for book in DATA['books'] if book['id'] == 'pixel')
+    return content + f'''<section class="container narrow content-section prose">
+      <h2>{tr(lang, 'Programmation système', 'Systems programming')}</h2>
+      <p>{tr(lang, 'Les élèves ingénieurs de deuxième année et les étudiants de M1 Cybersécurité apprennent à lancer des processus, à les faire communiquer et à suivre leurs appels système sous Linux.', 'Second-year engineering students and first-year cybersecurity master’s students learn to launch processes, make them communicate and trace their system calls on Linux.')}</p>
+      <p>{arrow_link(system['path'], system['title'])}</p>
+      <h2>{tr(lang, 'Traitement d’images', 'Image processing')}</h2>
+      <p>{tr(lang, 'Les travaux pratiques associent filtrage, segmentation et analyse des résultats. Les exemples de code et les mesures de deux bibliothèques sont accessibles dans la rubrique Projets.', 'Practical work combines filtering, segmentation and analysis of the results. Code examples and measurements for two libraries are available under Projects.')}</p>
+      <p>{arrow_link(pixel['path'], pixel['title'])}</p>
+      <p>{tr(lang, 'Les supports de cours et de TP sont disponibles sur Moodle pour les étudiants inscrits.', 'Lecture and practical materials are available on Moodle for enrolled students.')}</p>
     </section>'''
 
 
@@ -178,29 +187,34 @@ def projects(lang):
         'Software developed for teaching and experiments. Source repositories and documentation provide ways to examine how the software works and the conditions for using it.'))
     cards = []
     for project in DATA['projects']:
-        cards.append(f'''<article class="listing-card" id="{project['id']}"><div class="listing-meta"><p class="eyebrow">{escape(project['tags'])}</p>{badge(project['status'], lang)}</div>
-          <h2>{project['id']}</h2><p>{escape(project[lang]['description'])}</p>{links(project['links'], lang)}</article>''')
-    content += '<section class="container listing-grid content-section">' + ''.join(cards) + '</section>'
-    content += f'''<section class="section section-tinted"><div class="container narrow"><p class="eyebrow">{tr(lang, 'Observer et mesurer', 'Observe and measure')}</p><h2>{tr(lang, 'Exemples et mesures', 'Examples and measurements')}</h2>
-      <p>{tr(lang, 'Des exemples utilisant digitopo et pink26 associent code, résultats visuels et temps de calcul. La page détaillée, en anglais, précise les conditions de mesure.', 'Examples using digitopo and pink26 combine code, visual results and computation times. The detailed page states the measurement conditions.')}</p>
-      {arrow_link('/en/projects/examples/', tr(lang, 'Consulter les exemples et mesures (anglais)', 'View examples and measurements'))}</div></section>'''
-    return content
+        project_id = project['id']
+        examples = {"url": f"/en/projects/examples/#{project_id}",
+                    "fr": f"Exemple {project_id} (anglais)", "en": f"{project_id} example"}
+        cards.append(f'''<article class="listing-card" id="{project_id}"><div class="listing-meta"><p class="eyebrow">{escape(project['tags'])}</p>{badge(project['status'], lang)}</div>
+          <h2>{project_id}</h2><p>{escape(project[lang]['description'])}</p>{links([*project['links'], examples], lang)}</article>''')
+    return content + '<section class="container listing-grid content-section">' + ''.join(cards) + '</section>'
 
 
 def publications(lang):
     content = heading(lang, tr(lang, 'Recherche', 'Research'), label('publications', lang), tr(lang,
         'Travaux de recherche en analyse d’images médicales, notamment sur la mesure des volumes du liquide cérébrospinal en IRM. Les manuels pédagogiques figurent dans une rubrique distincte.',
         'Research in medical image analysis, particularly the measurement of cerebrospinal fluid volumes in MRI. Educational manuals are listed in a separate section.'))
-    content += f'<div class="container publication-layout"><aside class="publication-aside"><p>ORCID</p>{link("https://orcid.org/0000-0002-3566-2261", "0000-0002-3566-2261")}<p>{link(route("books", lang), label("books", lang))}</p></aside><div>'
-    titles = {'Software': ('Logiciels archivés', 'Archived software'),
-              'Journal articles': ('Articles de revues', 'Journal articles'),
-              'Conference papers': ('Communications scientifiques', 'Conference papers'),
-              'Thesis': ('Thèse de doctorat', 'Doctoral thesis'),
-              'Technical report': ('Rapport technique', 'Technical report')}
-    sections = sorted(DATA['publications'], key=lambda x: x['title'] == 'Software')
+    titles = {'Software': ('software', 'Logiciels archivés', 'Archived software'),
+              'Journal articles': ('journals', 'Articles de revues', 'Journal articles'),
+              'Conference papers': ('conferences', 'Communications scientifiques', 'Conference papers'),
+              'Thesis': ('thesis', 'Thèse de doctorat', 'Doctoral thesis'),
+              'Technical report': ('report', 'Rapport technique', 'Technical report')}
+    sections = sorted(DATA['publications'], key=lambda section: section['title'] == 'Software')
+    section_links = []
     for section in sections:
-        title = tr(lang, *titles[section['title']])
-        content += f'<section class="publication-section"><h2>{title}</h2><ol class="publication-list">'
+        slug, fr, en = titles[section['title']]
+        section_links.append({'url': f'#{slug}', 'fr': fr, 'en': en})
+    content += f'''<div class="container publication-layout"><aside class="publication-aside">
+      <nav aria-label="{tr(lang, 'Rubriques des publications', 'Publication categories')}">{links(section_links, lang)}</nav>
+      <p>{link("https://orcid.org/0000-0002-3566-2261", "ORCID 0000-0002-3566-2261")}</p></aside><div>'''
+    for section in sections:
+        slug, fr, en = titles[section['title']]
+        content += f'<section class="publication-section" id="{slug}"><h2>{tr(lang, fr, en)}</h2><ol class="publication-list">'
         for entry in section['entries']:
             entry_links = entry['links'].replace('href="projects.html"', f'href="{route("projects", lang)}"')
             entry_links = entry_links.replace('>Portfolio<', f'>{label("projects", lang)}<')
@@ -244,8 +258,8 @@ def about(lang):
       <li>{tr(lang, '2011–2015 — ATER à l’Université Paris-Est Créteil, puis à l’ENSICAEN.', '2011–2015 — Temporary lecturer and researcher (ATER) at Université Paris-Est Créteil, then ENSICAEN.')}</li>
       <li>{tr(lang, '1994–2007 — Enseignement en informatique en BTS, région parisienne.', '1994–2007 — Computer science teaching in two-year technical degrees (BTS), Paris area.')}</li>
       <li>{tr(lang, 'Avant 1994 — Systèmes et réseaux chez Thomson Reuters, puis enseignement en électronique et mathématiques.', 'Before 1994 — Systems and networks at Thomson Reuters, then electronics and mathematics teaching.')}</li></ul></details>
-      <h2 id="demarche">{tr(lang, 'Démarche', 'Approach')}</h2><p>{tr(lang, 'La qualité d’une ressource se juge sur son contenu et sur ce qu’elle permet de comprendre et de vérifier. Je cherche à relier la progression pédagogique, la rigueur des explications et la reproductibilité des expériences.', 'The quality of a resource can be assessed through its content and what it helps readers understand and verify. I aim to connect educational progression, precise explanations and reproducible experiments.')}</p>
-      <ul><li>{tr(lang, 'Expliquer les objectifs, les prérequis et les mécanismes.', 'Explain objectives, prerequisites and mechanisms.')}</li><li>{tr(lang, 'Préciser les références, les hypothèses et les limites des résultats.', 'State references, assumptions and the limits of results.')}</li><li>{tr(lang, 'Documenter le code, les données diffusables et les conditions d’exécution.', 'Document code, shareable data and execution conditions.')}</li></ul>
+      <h2 id="demarche">{tr(lang, 'Démarche', 'Approach')}</h2><p>{tr(lang, 'En programmation système, une trace d’appels aide à expliquer ce que fait un programme. En traitement d’images, le code et les paramètres permettent de vérifier comment le résultat a été obtenu.', 'In systems programming, a system call trace helps explain what a program does. In image processing, the code and settings make it possible to check how a result was obtained.')}</p>
+      <p>{arrow_link('/en/projects/examples/', tr(lang, 'Voir les exemples et mesures (anglais)', 'See examples and measurements'))}</p>
       <h2 id="contact">{tr(lang, 'Échanges et contact', 'Discussion and contact')}</h2><p>{tr(lang, 'Je suis ouvert aux échanges pédagogiques et scientifiques, aux collaborations autour de ressources ouvertes et aux interventions auprès d’ingénieurs. Vous pouvez me retrouver sur mes profils publics.', 'I welcome educational and scientific exchanges, collaboration on open resources and opportunities to teach engineers. You can find me through my public profiles.')}</p>
       <ul class="resource-links"><li>{link('https://www.linkedin.com/in/alain-rene-lebret/', 'LinkedIn')}</li><li>{link('https://github.com/alainlebret', 'GitHub')}</li><li>{link('https://orcid.org/0000-0002-3566-2261', 'ORCID')}</li><li>{link('https://www.ensicaen.fr/', 'ENSICAEN')}</li></ul>
       </article></div>'''
@@ -317,6 +331,8 @@ def main():
             write_page(pair[lang], lang, title, book[lang]['description'], book_page(book, lang), 'books', pair)
     examples = heading('en', 'Code and experiments', 'Examples and measurements', 'Code examples, figures and computation-time tables for the projects below. Results are reported for the stated versions, machines and protocols.')
     examples += '<div class="container"><p class="note">This detailed page is available in English. ' + link('/projets/', 'Résumé des projets en français') + '.</p></div>'
+    example_links = [{"url": f"#{project['id']}", "en": project['id']} for project in DATA['projects']]
+    examples += f'<nav class="container" aria-label="Examples by project">{links(example_links, "en")}</nav>'
     examples += '<div class="container legacy-examples">' + (ROOT / 'src/content/en/project-examples.html').read_text() + '</div>'
     write_page('/en/projects/examples/', 'en', 'Examples and measurements — Alain Lebret', 'Code examples, image processing figures and computation-time measurements for digitopo and pink26.', examples, 'projects')
     for lang in ('fr', 'en'):

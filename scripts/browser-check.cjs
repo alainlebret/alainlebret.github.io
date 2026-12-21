@@ -74,12 +74,18 @@ const evidence = path.resolve(root, '../tmp/review-20261214');
       await page.locator('.language-nav a[lang="fr"]').click();
       assert.equal(new URL(page.url()).pathname, fr);
     }
-    for (const [training, books] of [['/formations/', '/livres/'], ['/en/training/', '/en/books/']]) {
-      await page.goto(base + training);
-      assert.match(await page.locator('main').innerText(), /Moodle/);
-      assert.equal(await page.locator('a[href^="/courses/"]').count(), 0);
-      await page.locator(`main a[href="${books}"]`).click();
-      assert.equal(new URL(page.url()).pathname, books);
+    const teachingManuals = [
+      ['/formations/', '/livres/du-processus-au-systeme/', '/livres/du-pixel-a-la-mesure/'],
+      ['/en/training/', '/en/books/from-process-to-system/', '/en/books/from-pixel-to-measurement/'],
+    ];
+    for (const [training, ...manuals] of teachingManuals) {
+      for (const manual of manuals) {
+        await page.goto(base + training);
+        assert.match(await page.locator('main').innerText(), /Moodle/);
+        assert.equal(await page.locator('a[href^="/courses/"]').count(), 0);
+        await page.locator(`main a[href="${manual}"]`).click();
+        assert.equal(new URL(page.url()).pathname, manual);
+      }
     }
     const shots = [
       ['home-fr-desktop', '/', 1440], ['home-en-desktop', '/en/', 1440],
@@ -87,6 +93,7 @@ const evidence = path.resolve(root, '../tmp/review-20261214');
       ['home-fr-320', '/', 320], ['training-fr-desktop', '/formations/', 1440],
       ['training-en-mobile', '/en/training/', 390],
       ['manual-fr-mobile', '/livres/du-pixel-a-la-mesure/', 390],
+      ['manual-system-fr-desktop', '/livres/du-processus-au-systeme/', 1440],
     ];
     for (const [name, route, width] of shots) {
       await page.setViewportSize({width, height: 1000});
